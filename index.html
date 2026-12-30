@@ -283,6 +283,15 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
       <div id="adm-tab-switchboard" class="adm-tab adm-hidden">
         <div class="adm-card"><h2 class="adm-title"><i class="fa-solid fa-sliders"></i> নির্বাচিত পেজের অটোমেশন</h2><div id="adm-switches" class="adm-grid"></div></div>
         <div class="adm-card" style="margin-top:12px">
+          <h2 class="adm-title"><i class="fa-solid fa-bolt"></i> দ্রুত অ্যাকশন ও লাইভ টেস্ট</h2>
+          <div class="adm-actions">
+            <button type="button" id="adm-quick-ai-post" class="adm-btn"><i class="fa-solid fa-paper-plane"></i> এখনই অটো AI পোস্ট টেস্ট করুন</button>
+            <button type="button" id="adm-quick-test-conn" class="adm-btn adm-btn-secondary"><i class="fa-solid fa-flask"></i> পেজ কানেকশন টেস্ট করুন</button>
+            <button type="button" id="adm-quick-reply-check" class="adm-btn adm-btn-secondary"><i class="fa-solid fa-comments"></i> কমেন্ট ও ইনবক্স চেক করুন</button>
+          </div>
+          <div id="adm-quick-test-output" class="adm-muted" style="margin-top:10px;font-size:13px" aria-live="polite"></div>
+        </div>
+        <div class="adm-card" style="margin-top:12px">
           <h2 class="adm-title"><i class="fa-solid fa-microchip"></i> দৈনিক AI ব্যবহার</h2>
           <div class="adm-grid">
             <div class="adm-metric"><div class="adm-metric-label"><i class="fa-solid fa-cloud"></i> Cloudflare AI ছবি</div><div id="adm-q-cf" class="adm-metric-value">০ / ৩০</div><div class="adm-progress"><span id="adm-q-cf-bar"></span></div><div id="adm-q-cf-rem" class="adm-quota-remaining"></div><div id="adm-q-cf-warning" class="adm-quota-warning" aria-live="polite"></div></div>
@@ -689,7 +698,9 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     }
     byId("adm-post-page").value=page;byId("adm-reply-page").value=page;
     renderPagePills(dashboardCache&&dashboardCache.pages);renderSwitches(dashboardCache&&dashboardCache.settings);
-    loadDashboard();
+    if(byId("adm-quick-test-output"))byId("adm-quick-test-output").textContent="";
+    if(!dashboardCache)loadDashboard();
+    else renderQuotaOnly_(dashboardCache);
     if(!byId("adm-tab-posts").classList.contains("adm-hidden"))loadPosts();
     if(!byId("adm-tab-replies").classList.contains("adm-hidden"))loadReplyLogs();
     if(!byId("adm-tab-settings").classList.contains("adm-hidden"))loadSettings();
@@ -862,6 +873,26 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
   byId("adm-dash-global-settings").addEventListener("click",function(){
     openGlobalSettingsModal_();
   });
+  function renderQuotaOnly_(data){
+    if(!data)return;
+    byId("adm-q-date").textContent=dec(new Date().toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka"}));
+    var quotaLimits=data.quotaLimits||{cloudflare:{},pages:{}};
+    var pageName=(data.pages.filter(function(page){return page.id===selectedPage;})[0]||{}).name||selectedPage;
+    var quotaUsed=(data.quota.pages||{})[selectedPage]||0,quotaLimit=(quotaLimits.pages||{})[selectedPage]||450;
+    var cfUsed=(data.quota.cloudflare||{})[selectedPage]||0,cfLimit=(quotaLimits.cloudflare||{})[selectedPage]||30;
+    byId("adm-q-p-label").textContent=dec(pageName+" Gemini");
+    byId("adm-q-cf").textContent=dec(bn(cfUsed));
+    [["cf",cfUsed,cfLimit,"Cloudflare AI ছবির কোটা"],["p",quotaUsed,quotaLimit,pageName+" Gemini কোটা"]].forEach(function(item){
+      var used=Math.max(0,Number(item[1])||0),limit=Math.max(1,Number(item[2])||1),percent=Math.min(100,used/limit*100),remaining=Math.max(0,limit-used);
+      byId("adm-q-"+item[0]).textContent=dec(bn(used)+" / "+bn(limit)+" ("+bn(Math.floor(percent))+"%)");
+      byId("adm-q-"+item[0]+"-rem").textContent=dec("অবশিষ্ট: "+bn(remaining));
+      var warning=byId("adm-q-"+item[0]+"-warning"),bar=byId("adm-q-"+item[0]+"-bar");
+      warning.className="adm-quota-warning";warning.textContent=dec("");bar.className="";
+      if(used>=limit){warning.classList.add("adm-quota-full");warning.textContent=dec("দৈনিক কোটা শেষ—আজ আর ব্যবহার করা যাবে না।");bar.classList.add("adm-quota-full");}
+      else if(percent>=80){warning.classList.add("adm-quota-warn");warning.textContent=dec("সতর্কতা: "+item[3]+" ৮০% বা তার বেশি ব্যবহৃত হয়েছে।");bar.classList.add("adm-quota-warn");}
+      bar.style.width=percent+"%";
+    });
+  }
   function loadDashboard(){
     call("dashboard").then(function(data){
       dashboardCache=data;renderSwitches(data.settings);renderPagePills(data.pages);renderMasterPause(data.paused);
@@ -875,25 +906,36 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
         byId("adm-profile-current-password").value="";
         setProfileAvatar(data.profile.display_name,data.profile.avatar_url,byId("adm-avatar-preview"));
       }
-      byId("adm-q-date").textContent=dec(new Date().toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka"}));
-      var quotaLimits=data.quotaLimits||{cloudflare:{},pages:{}};
-      var pageName=(data.pages.filter(function(page){return page.id===selectedPage;})[0]||{}).name||selectedPage;
-      var quotaUsed=(data.quota.pages||{})[selectedPage]||0,quotaLimit=(quotaLimits.pages||{})[selectedPage]||450;
-      var cfUsed=(data.quota.cloudflare||{})[selectedPage]||0,cfLimit=(quotaLimits.cloudflare||{})[selectedPage]||30;
-      byId("adm-q-p-label").textContent=dec(pageName+" Gemini");
-      byId("adm-q-cf").textContent=dec(bn(cfUsed));
-      [["cf",cfUsed,cfLimit,"Cloudflare AI ছবির কোটা"],["p",quotaUsed,quotaLimit,pageName+" Gemini কোটা"]].forEach(function(item){
-        var used=Math.max(0,Number(item[1])||0),limit=Math.max(1,Number(item[2])||1),percent=Math.min(100,used/limit*100),remaining=Math.max(0,limit-used);
-        byId("adm-q-"+item[0]).textContent=dec(bn(used)+" / "+bn(limit)+" ("+bn(Math.floor(percent))+"%)");
-        byId("adm-q-"+item[0]+"-rem").textContent=dec("অবশিষ্ট: "+bn(remaining));
-        var warning=byId("adm-q-"+item[0]+"-warning"),bar=byId("adm-q-"+item[0]+"-bar");
-        warning.className="adm-quota-warning";warning.textContent=dec("");bar.className="";
-        if(used>=limit){warning.classList.add("adm-quota-full");warning.textContent=dec("দৈনিক কোটা শেষ—আজ আর ব্যবহার করা যাবে না।");bar.classList.add("adm-quota-full");}
-        else if(percent>=80){warning.classList.add("adm-quota-warn");warning.textContent=dec("সতর্কতা: "+item[3]+" ৮০% বা তার বেশি ব্যবহৃত হয়েছে।");bar.classList.add("adm-quota-warn");}
-        bar.style.width=percent+"%";
-      });
+      renderQuotaOnly_(data);
     }).catch(function(error){toast(error.message,true);});
   }
+  byId("adm-quick-ai-post").addEventListener("click",function(){
+    var btn=this,out=byId("adm-quick-test-output");
+    btn.disabled=true;
+    out.textContent=dec("AI পোস্ট তৈরি ও Facebook-এ প্রকাশ করা হচ্ছে… অনুগ্রহ করে অপেক্ষা করুন।");
+    call("auto_post_now",{page:selectedPage}).then(function(data){
+      var res=data.result||{};
+      var msg="সফল! পোস্ট প্রকাশিত হয়েছে (FB Post ID: "+(res.fb_post_id||data.id||"OK")+")";
+      toast(msg);
+      setHtml(out,'<span class="adm-pill" style="background:#dcfce7;color:#15803d">সফল</span> '+esc(msg)+'<div style="margin-top:6px;padding:8px;border:1px solid var(--adm-border);border-radius:8px;background:#fff">'+esc(data.caption||"")+'</div>');
+      loadDashboard();
+    }).catch(function(error){
+      out.textContent=dec("ব্যর্থ: "+error.message);
+      toast(error.message,true);
+    }).finally(function(){btn.disabled=false;});
+  });
+  byId("adm-quick-test-conn").addEventListener("click",function(){
+    runConnectionTest(selectedPage,this,byId("adm-quick-test-output"));
+  });
+  byId("adm-quick-reply-check").addEventListener("click",function(){
+    var btn=this,out=byId("adm-quick-test-output");
+    btn.disabled=true;out.textContent=dec("কমেন্ট ও ইনবক্স চেক চলছে…");
+    call("reply_check",{}).then(function(data){
+      toast(data.message);
+      out.textContent=dec(data.message);
+      loadDashboard();
+    }).catch(function(error){out.textContent=dec("ব্যর্থ: "+error.message);toast(error.message,true);}).finally(function(){btn.disabled=false;});
+  });
 
   root.querySelectorAll(".adm-nav-btn").forEach(function(button){
     button.addEventListener("click",function(){
