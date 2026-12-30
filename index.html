@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>অ্যাডমিন কন্ট্রোল প্যানেল — Md Anwarul Islam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --adm-green:#037053;--adm-green-dark:#006a4e;--adm-mint:#f3f7f5;--adm-border:#d8e6de;
+  --adm-text:#20352c;--adm-muted:#64756c;--adm-red:#b42318;--adm-card:#fff;
+}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hind Siliguri","Plus Jakarta Sans","Noto Sans Bengali","Kalpurush",system-ui,sans-serif}
+#adm-root{min-height:100vh;padding:16px;background:var(--adm-mint);color:var(--adm-text)}
+#adm-root .adm-wrap{max-width:1240px;margin:0 auto}
+#adm-root .adm-card{background:var(--adm-card);border:1px solid var(--adm-border);border-radius:12px;padding:16px;margin:0 0 14px;box-shadow:0 3px 14px rgba(0,70,50,.04)}
+#adm-root .adm-login{max-width:430px;margin:64px auto;padding:24px}
+#adm-root .adm-brand{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+#adm-root .adm-logo{width:48px;height:48px;border-radius:13px;background:var(--adm-green);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+#adm-root .adm-brand h1{font-size:21px;color:var(--adm-green);margin:0}
+#adm-root .adm-brand p{color:var(--adm-muted);margin:3px 0 0;font-size:12px}
+#adm-root .adm-field{display:grid;gap:6px;margin:0 0 12px}
+#adm-root .adm-field label{font-weight:700;font-size:13px}
+#adm-root .adm-input,#adm-root .adm-select,#adm-root .adm-textarea{width:100%;border:1px solid #cbdcd2;border-radius:8px;background:#fff;color:var(--adm-text);padding:9px 10px;min-height:40px;font:inherit}
+#adm-root .adm-textarea{min-height:100px;resize:vertical}
+#adm-root .adm-input:focus,#adm-root .adm-select:focus,#adm-root .adm-textarea:focus{outline:3px solid rgba(3,112,83,.13);border-color:var(--adm-green)}
+#adm-root .adm-btn{border:1px solid var(--adm-green);border-radius:8px;background:var(--adm-green);color:#fff;padding:9px 13px;min-height:39px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#adm-root .adm-btn:hover{filter:brightness(.93)}
+#adm-root .adm-btn:disabled{opacity:.55;cursor:wait}
+#adm-root .adm-btn-secondary{background:#fff;color:var(--adm-green)}
+#adm-root .adm-btn-secondary:hover{background:#eff7f2}
+#adm-root .adm-btn-danger{border-color:#e2a6a0;background:#fff;color:var(--adm-red)}
+#adm-root .adm-btn-danger:hover{background:#fef2f2}
+#adm-root .adm-btn-small{padding:5px 9px;min-height:32px;font-size:12px}
+#adm-root .adm-btn-pdf{border-color:#0f766e;background:#0f766e;color:#fff}
+#adm-root .adm-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
+#adm-root .adm-header .adm-brand{margin:0}
+#adm-root .adm-nav{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:0 0 4px}
+#adm-root .adm-nav-btn{white-space:nowrap;padding:8px 11px;background:#fff;color:var(--adm-text);border:1px solid var(--adm-border);border-radius:8px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#adm-root .adm-nav-btn.adm-active{background:var(--adm-green);border-color:var(--adm-green);color:#fff}
+#adm-root .adm-title{font-size:17px;color:var(--adm-green);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+#adm-root h1,#adm-root h2,#adm-root h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif}
+#adm-root .adm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#adm-root .adm-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#adm-root .adm-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#adm-root .adm-metric{border:1px solid var(--adm-border);border-radius:10px;background:#f9fcfa;padding:12px}
+#adm-root .adm-metric-label{color:var(--adm-muted);font-size:12px}
+#adm-root .adm-metric-value{font-size:22px;font-weight:800;color:var(--adm-green);margin-top:3px}
+#adm-root .adm-hc-card{border-radius:12px;padding:14px 16px;border:1px solid}
+#adm-root .adm-hc-income{background:#f0fdf4;border-color:#86efac;color:#14532d}
+#adm-root .adm-hc-income .adm-metric-value{color:#15803d}
+#adm-root .adm-hc-expense{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+#adm-root .adm-hc-expense .adm-metric-value{color:#b91c1c}
+#adm-root .adm-hc-balance{background:#f0fdfa;border-color:#5eead4;color:#134e4a}
+#adm-root .adm-hc-balance .adm-metric-value{color:#0f766e}
+#adm-root .adm-switch-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--adm-border);border-radius:9px;padding:9px 11px;margin:7px 0}
+#adm-root .adm-switch-row b{display:block}
+#adm-root .adm-switch-row small{color:var(--adm-muted)}
+#adm-root .adm-toggle{appearance:none;width:44px;height:25px;border:0;border-radius:20px;background:#b8c5bd;position:relative;cursor:pointer;flex:0 0 auto}
+#adm-root .adm-toggle:before{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .16s}
+#adm-root .adm-toggle:checked{background:var(--adm-green)}
+#adm-root .adm-toggle:checked:before{transform:translateX(19px)}
+#adm-root .adm-progress{height:9px;border-radius:8px;background:#e8f0eb;overflow:hidden;margin-top:6px}
+#adm-root .adm-progress span{display:block;height:100%;background:#22a06b;width:0;transition:width .18s ease,background .18s ease}
+#adm-root .adm-progress span.adm-quota-warn{background:#e5a000}
+#adm-root .adm-progress span.adm-quota-full{background:#b42318}
+#adm-root .adm-quota-remaining{margin-top:5px;color:var(--adm-muted);font-size:12px}
+#adm-root .adm-quota-warning{min-height:1.35em;margin-top:3px;font-size:12px;font-weight:700}
+#adm-root .adm-quota-warning.adm-quota-warn{color:#8a5a00}
+#adm-root .adm-quota-warning.adm-quota-full{color:var(--adm-red)}
+#adm-root .adm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+#adm-root .adm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#adm-root .adm-table-wrap{overflow:auto}
+#adm-root .adm-table{border-collapse:collapse;width:100%;font-size:12px;min-width:540px}
+#adm-root .adm-table th,#adm-root .adm-table td{text-align:left;padding:8px;border-bottom:1px solid #e4eee8;vertical-align:middle}
+#adm-root .adm-table th{color:var(--adm-green);background:#eff7f2;white-space:nowrap}
+#adm-root .adm-table td{max-width:260px;word-break:break-word}
+#adm-root .adm-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#adm-root .adm-toast{position:fixed;right:16px;bottom:16px;z-index:10001;max-width:380px;padding:12px 15px;border-radius:9px;background:#075e45;color:#fff;box-shadow:0 5px 24px #0003}
+#adm-root .adm-toast.adm-error{background:#9d241b}
+#adm-root .adm-muted{color:var(--adm-muted)}
+#adm-root .adm-hidden{display:none!important}
+#adm-root .adm-pill{display:inline-block;border-radius:20px;padding:2px 8px;background:#e8f5ee;color:var(--adm-green);font-size:11px;font-weight:700}
+#adm-root .adm-divider{height:1px;background:var(--adm-border);margin:14px 0}
+#adm-root .adm-footer{text-align:center;color:var(--adm-muted);font-size:12px;padding:14px 12px;margin-top:8px;border-top:1px solid var(--adm-border);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#adm-root .adm-footer-brand{color:var(--adm-green);font-weight:700}
+#adm-root .adm-settings-sec{margin:0 0 16px;padding:14px;border:1px solid var(--adm-border);border-radius:10px;background:#fafdfb}
+#adm-root .adm-settings-sec-title{font-size:14px;font-weight:700;color:var(--adm-green);margin:0 0 10px;display:flex;align-items:center;gap:7px}
+#adm-root .adm-preview{width:100%;max-width:500px;max-height:400px;object-fit:contain;border:1px solid var(--adm-border);border-radius:10px;background:#f7faf8}
+#adm-root .adm-accordion{border:1px solid var(--adm-border);border-radius:10px;background:#fff;margin:0 0 10px;overflow:hidden}
+#adm-root .adm-accordion-head{display:flex;align-items:center;gap:8px;padding:8px}
+#adm-root .adm-accordion-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-width:0;padding:8px 10px;border:0;border-radius:7px;background:#f5faf7;color:var(--adm-green);text-align:left;font:inherit;font-weight:700;cursor:pointer}
+#adm-root .adm-accordion-toggle:hover{background:#eaf5ef}
+#adm-root .adm-accordion-chevron{transition:transform .16s ease}
+#adm-root .adm-accordion-toggle[aria-expanded="true"] .adm-accordion-chevron{transform:rotate(180deg)}
+#adm-root .adm-accordion-body{padding:10px 16px 16px}
+#adm-root .adm-accordion-result{padding:0 16px 10px;font-size:12px}
+#adm-root .adm-page-pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+#adm-root .adm-page-pill{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--adm-border);border-radius:24px;padding:8px 13px;background:#fff;color:var(--adm-text);font:inherit;font-weight:600;cursor:pointer;transition:transform .16s,background .16s}
+#adm-root .adm-page-pill:hover{transform:translateY(-1px)}
+#adm-root .adm-page-pill.adm-active{background:var(--adm-green);border-color:var(--adm-green);color:#fff}
+#adm-root .adm-page-pill-dash{border-color:#0f766e;color:#0f766e;background:#f0fdfa}
+#adm-root .adm-page-pill-dash.adm-active{background:linear-gradient(135deg,#0f766e,#037053);border-color:#0f766e;color:#fff}
+#adm-root .adm-page-pill-expense{border-color:#d97706;color:#92400e;background:#fffbeb}
+#adm-root .adm-page-pill-expense.adm-active{background:linear-gradient(135deg,#b45309,#d97706);border-color:#b45309;color:#fff}
+#adm-root .adm-dash-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#adm-root .adm-dash-page-card{border:1px solid var(--adm-border);border-radius:12px;padding:14px;background:#fff;cursor:pointer;transition:transform .16s,box-shadow .16s;display:grid;gap:8px}
+#adm-root .adm-dash-page-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00463214}
+#adm-root .adm-dash-page-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#adm-root .adm-dash-page-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+#adm-root .adm-dash-badges{display:flex;flex-wrap:wrap;gap:5px}
+#adm-root .adm-mini-badge{font-size:11px;padding:2px 7px;border-radius:12px;background:#f1f5f9;color:#475569;font-weight:600}
+#adm-root .adm-mini-badge.adm-on{background:#dcfce7;color:#15803d}
+#adm-root .adm-profile-trigger{display:flex;align-items:center;gap:12px;cursor:pointer;border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit}
+#adm-root .adm-profile-trigger:hover .adm-profile-avatar{border-color:var(--adm-green)}
+#adm-root .adm-status-dot{width:9px;height:9px;border-radius:50%;background:#aab8af}
+#adm-root .adm-status-dot.adm-live{background:#18a957;box-shadow:0 0 0 4px #18a9572b,0 0 12px #18a957;animation:adm-pulse 1.8s infinite}
+#adm-root .adm-profile-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d5e8dc;background:#e8f5ee;color:var(--adm-green);display:grid;place-items:center;font-size:20px;font-weight:800;cursor:pointer;overflow:hidden}
+#adm-root .adm-profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#adm-root .adm-header-tools{display:flex;align-items:center;gap:8px}
+#adm-root .adm-bell-wrap{position:relative}
+#adm-root .adm-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d92d20;color:#fff;font-size:10px;display:grid;place-items:center}
+#adm-root .adm-alert-menu{position:absolute;right:0;top:44px;width:min(340px,calc(100vw - 28px));max-height:360px;overflow:auto;background:#fff;border:1px solid var(--adm-border);border-radius:12px;box-shadow:0 12px 35px #1233;z-index:100}
+#adm-root .adm-alert-item{padding:10px 12px;border-bottom:1px solid #edf2ee;font-size:12px}
+#adm-root .adm-alert-item:last-child{border-bottom:0}
+#adm-root .adm-alert-item i{color:#d92d20;margin-right:6px}
+#adm-root .adm-greeting{background:linear-gradient(115deg,#075e45,#15966a);color:#fff;border-radius:12px;padding:14px 18px;margin:0 0 12px;animation:adm-welcome .22s ease both}
+#adm-root .adm-greeting strong{font-family:"Noto Serif Bengali",serif;font-size:18px}
+#adm-root .adm-switch-card{transition:transform .16s,box-shadow .16s;animation:adm-slide-in .18s ease both}
+#adm-root .adm-switch-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00463218}
+#adm-root .adm-tab:not(.adm-hidden){animation:adm-slide-in .18s ease both}
+#adm-root .adm-accordion-body:not(.adm-hidden){animation:adm-slide-in .16s ease both}
+#adm-root .adm-overlay{position:fixed;inset:0;z-index:20000;background:#10251ee8;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+#adm-root .adm-overlay.adm-visible{opacity:1;visibility:visible}
+#adm-root .adm-overlay-card{width:min(420px,100%);background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 20px 70px #0005}
+#adm-root .adm-spinner{width:42px;height:42px;border:4px solid #d9e9df;border-top-color:var(--adm-green);border-radius:50%;margin:0 auto 14px;animation:adm-spin .7s linear infinite}
+#adm-root .adm-modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:18px;text-align:left}
+#adm-root .adm-income-expense{display:grid;gap:5px;margin:12px 0 0}
+#adm-root .adm-income-expense-track{height:12px;border-radius:10px;background:#e4ece7;overflow:hidden;display:flex}
+#adm-root .adm-income-expense-track span{height:100%;transition:width .18s ease}
+#adm-root .adm-income-expense-track .adm-income-part{background:#16a34a}
+#adm-root .adm-income-expense-track .adm-expense-part{background:#dc2626}
+#adm-root .adm-month-pills{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:thin}
+#adm-root .adm-month-pill{flex:0 0 auto;border:1px solid #e5d5bc;border-radius:18px;padding:6px 12px;background:#fff;color:#78350f;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+#adm-root .adm-month-pill.adm-active{background:#b45309;border-color:#b45309;color:#fff}
+#adm-root .adm-preset-group{margin:4px 0 12px}
+#adm-root .adm-preset-label{font-size:12px;font-weight:700;color:var(--adm-muted);margin:0 0 6px;display:block}
+#adm-root .adm-quick-tags{display:flex;flex-wrap:wrap;gap:6px}
+#adm-root .adm-quick-tag{border:1px solid var(--adm-border);border-radius:18px;background:#f8fbf9;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#adm-root .adm-quick-tag-expense{border-color:#fed7aa;background:#fffbeb;color:#9a3412}
+#adm-root .adm-quick-tag-expense:hover{background:#fef3c7}
+#adm-root .adm-quick-tag-income{border-color:#99f6e4;background:#f0fdfa;color:#0f766e}
+#adm-root .adm-quick-tag-income:hover{background:#ccfbf1}
+#adm-root .adm-breakdown-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#adm-root .adm-breakdown-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:18px;font-size:12px;border:1px solid var(--adm-border);background:#f8fafc}
+#adm-root .adm-breakdown-chip.adm-bd-income{border-color:#86efac;background:#f0fdf4;color:#15803d}
+#adm-root .adm-breakdown-chip.adm-bd-expense{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
+#adm-root .adm-ledger-mobile{display:none}
+#adm-root .adm-ledger-card{border:1px solid var(--adm-border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+#adm-root .adm-ledger-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#adm-root .adm-ledger-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--adm-muted)}
+#adm-root .adm-type-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700}
+#adm-root .adm-type-inc{background:#dcfce7;color:#15803d}
+#adm-root .adm-type-exp{background:#fee2e2;color:#b91c1c}
+#adm-root .adm-more-drawer{position:fixed;bottom:68px;right:12px;z-index:1000;background:#fff;border:1px solid var(--adm-border);padding:8px;border-radius:12px;box-shadow:0 8px 28px #0002}
+#adm-root .adm-mobile-nav{display:none}
+#adm-root .adm-user-avatar-fallback{font-family:"Noto Serif Bengali",serif}
+#adm-root .adm-page-context{display:flex;align-items:center;gap:8px;padding:8px 11px;margin-top:8px;border-radius:9px;background:var(--adm-page-accent,#e9f5ef);color:var(--adm-page-primary,var(--adm-green));font-weight:600}
+@keyframes adm-spin{to{transform:rotate(360deg)}}
+@keyframes adm-pulse{50%{box-shadow:0 0 0 6px #18a9571b,0 0 14px #18a957}}
+@keyframes adm-welcome{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adm-slide-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  #adm-root{padding:8px 8px 78px}
+  #adm-root .adm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #adm-root .adm-grid-3,#adm-root .adm-grid-2,#adm-root .adm-form-grid,#adm-root .adm-dash-pages{grid-template-columns:1fr}
+  #adm-root .adm-header{align-items:flex-start;padding:10px}
+  #adm-root .adm-header-tools{gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  #adm-root .adm-nav{display:none}
+  #adm-root .adm-mobile-nav{position:fixed;z-index:9000;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:2px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--adm-border);box-shadow:0 -4px 16px #16342612}
+  #adm-root .adm-mobile-nav .adm-nav-btn{display:grid;justify-items:center;gap:2px;border:0;background:transparent;padding:4px 5px;color:var(--adm-muted);font-size:10px;min-width:52px}
+  #adm-root .adm-mobile-nav .adm-nav-btn i{font-size:16px}
+  #adm-root .adm-mobile-nav .adm-nav-btn.adm-active{color:var(--adm-green);background:transparent}
+  #adm-root .adm-toast{bottom:76px;left:10px;right:10px;max-width:none}
+  #adm-root .adm-ledger-desktop{display:none}
+  #adm-root .adm-ledger-mobile{display:block}
+}
+@media(max-width:430px){
+  #adm-root .adm-grid{grid-template-columns:1fr}
+  #adm-root .adm-header .adm-brand h1{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div id="adm-root">
+  <div class="adm-wrap">
+    <div id="adm-login" class="adm-card adm-login">
+      <div class="adm-brand">
+        <div class="adm-logo"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h1>অ্যাডমিন কন্ট্রোল প্যানেল</h1>
+          <p>ব্যক্তিগত কনটেন্ট ও হিসাব ব্যবস্থাপনা — Md Anwarul Islam</p>
+        </div>
+      </div>
+      <div class="adm-field">
+        <label for="adm-access-key">অ্যাক্সেস পিন (Access PIN)</label>
+        <input id="adm-access-key" class="adm-input" type="password" autocomplete="current-password" placeholder="অ্যাক্সেস পিন লিখুন">
+      </div>
+      <button id="adm-login-button" type="button" class="adm-btn" style="width:100%"><i class="fa-solid fa-right-to-bracket"></i> প্যানেল খুলুন</button>
+    </div>
+
+    <div id="adm-app" class="adm-hidden">
+      <div class="adm-card adm-header">
+        <div class="adm-brand">
+          <button type="button" id="adm-avatar-button" class="adm-profile-trigger" aria-label="প্রোফাইল সম্পাদনা">
+            <span id="adm-avatar-circle" class="adm-profile-avatar"><span class="adm-user-avatar-fallback">আ</span></span>
+            <span><h1 style="margin:0">অ্যাডমিন কন্ট্রোল প্যানেল</h1><p id="adm-tagline" style="margin:2px 0 0"></p><small id="adm-clock">Asia/Dhaka</small></span>
+          </button>
+        </div>
+        <div class="adm-header-tools">
+          <button type="button" id="adm-edit-profile-btn" class="adm-btn adm-btn-secondary adm-btn-small"><i class="fa-solid fa-user-pen"></i> প্রোফাইল</button>
+          <div class="adm-bell-wrap">
+            <button type="button" id="adm-alert-button" class="adm-btn adm-btn-secondary adm-btn-small" aria-label="নোটিফিকেশন"><i class="fa-regular fa-bell"></i><span id="adm-alert-count" class="adm-badge adm-hidden">০</span></button>
+            <div id="adm-alert-menu" class="adm-alert-menu adm-hidden"><div id="adm-alert-list"></div></div>
+          </div>
+          <button type="button" id="adm-master-pause" class="adm-btn adm-btn-danger adm-btn-small"><i class="fa-solid fa-pause"></i> সব অটো বন্ধ</button>
+          <button id="adm-logout" class="adm-btn adm-btn-secondary adm-btn-small"><i class="fa-solid fa-arrow-right-from-bracket"></i> লগআউট</button>
+        </div>
+      </div>
+
+      <div id="adm-greeting" class="adm-greeting adm-hidden"></div>
+
+      <div class="adm-card" style="padding:10px 12px">
+        <div class="adm-toolbar"><b><i class="fa-solid fa-layer-group"></i> পেজ সুইচবোর্ড</b><span id="adm-selected-page-label" class="adm-pill"></span></div>
+        <div id="adm-page-pills" class="adm-page-pills" role="tablist" aria-label="পেজ ও টালি খাতা সুইচবোর্ড"></div>
+        <div id="adm-page-context" class="adm-page-context"><i class="fa-solid fa-circle-info"></i><span>নির্বাচিত পেজের পোস্ট, রিপ্লাই ও অটোমেশন এখানে দেখুন।</span></div>
+      </div>
+
+      <div id="adm-fb-nav" class="adm-nav">
+        <button class="adm-nav-btn adm-active" data-tab="switchboard"><i class="fa-solid fa-gauge"></i> হোম</button>
+        <button class="adm-nav-btn" data-tab="posts"><i class="fa-solid fa-pen-to-square"></i> পোস্ট</button>
+        <button class="adm-nav-btn" data-tab="replies"><i class="fa-solid fa-comments"></i> রিপ্লাই</button>
+        <button class="adm-nav-btn" data-tab="kb"><i class="fa-solid fa-book-open"></i> <span class="adm-kb-tab-label">ব্যক্তিগত তথ্য</span></button>
+        <button class="adm-nav-btn" data-tab="reports"><i class="fa-solid fa-chart-line"></i> ডেইলি রিপোর্ট</button>
+        <button class="adm-nav-btn" data-tab="settings"><i class="fa-solid fa-gear"></i> সেটিংস</button>
+      </div>
+      <div id="adm-fb-mobile-nav" class="adm-mobile-nav">
+        <button class="adm-nav-btn adm-active" data-tab="switchboard"><i class="fa-solid fa-house"></i><span>হোম</span></button>
+        <button class="adm-nav-btn" data-tab="posts"><i class="fa-solid fa-pen-to-square"></i><span>পোস্ট</span></button>
+        <button class="adm-nav-btn" data-tab="replies"><i class="fa-solid fa-comments"></i><span>রিপ্লাই</span></button>
+        <button class="adm-nav-btn" data-tab="settings"><i class="fa-solid fa-gear"></i><span>সেটিংস</span></button>
+        <button type="button" id="adm-more-button" class="adm-nav-btn"><i class="fa-solid fa-ellipsis"></i><span>আরও</span></button>
+      </div>
+      <div id="adm-more-drawer" class="adm-more-drawer adm-hidden">
+        <button class="adm-nav-btn" data-tab="kb"><i class="fa-solid fa-book-open"></i> <span class="adm-kb-tab-label">ব্যক্তিগত তথ্য</span></button>
+        <button class="adm-nav-btn" data-tab="reports"><i class="fa-solid fa-chart-line"></i> ডেইলি রিপোর্ট</button>
+      </div>
+
+      <div id="adm-tab-dashboard" class="adm-tab">
+        <div class="adm-card">
+          <div class="adm-toolbar">
+            <h2 class="adm-title" style="margin:0"><i class="fa-solid fa-wallet"></i> চলতি মাসের খরচ ও লেনদেন সামারি</h2>
+            <button type="button" id="adm-dash-open-expense" class="adm-btn adm-btn-small"><i class="fa-solid fa-arrow-right"></i> টালি খাতা খুলুন</button>
+          </div>
+          <div class="adm-grid-3" id="adm-dash-expense-cards"></div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-toolbar">
+            <h2 class="adm-title" style="margin:0"><i class="fa-solid fa-layer-group"></i> ৫টি পেজের সার্বিক অবস্থা ও কোটা</h2>
+            <div class="adm-actions">
+              <button type="button" id="adm-dash-global-settings" class="adm-btn adm-btn-secondary adm-btn-small"><i class="fa-solid fa-sliders"></i> গ্লোবাল ও রিপোর্ট সেটিংস</button>
+              <button type="button" id="adm-dash-refresh" class="adm-btn adm-btn-secondary adm-btn-small"><i class="fa-solid fa-rotate"></i> রিফ্রেশ</button>
+            </div>
+          </div>
+          <div id="adm-dash-pages-grid" class="adm-dash-pages"></div>
+        </div>
+      </div>
+
+      <div id="adm-tab-switchboard" class="adm-tab adm-hidden">
+        <div class="adm-card"><h2 class="adm-title"><i class="fa-solid fa-sliders"></i> নির্বাচিত পেজের অটোমেশন</h2><div id="adm-switches" class="adm-grid"></div></div>
+        <div class="adm-card" style="margin-top:12px">
+          <h2 class="adm-title"><i class="fa-solid fa-microchip"></i> দৈনিক AI ব্যবহার</h2>
+          <div class="adm-grid">
+            <div class="adm-metric"><div class="adm-metric-label"><i class="fa-solid fa-cloud"></i> Cloudflare AI ছবি</div><div id="adm-q-cf" class="adm-metric-value">০ / ৩০</div><div class="adm-progress"><span id="adm-q-cf-bar"></span></div><div id="adm-q-cf-rem" class="adm-quota-remaining"></div><div id="adm-q-cf-warning" class="adm-quota-warning" aria-live="polite"></div></div>
+            <div class="adm-metric"><div class="adm-metric-label"><i class="fa-solid fa-wand-magic-sparkles"></i> <span id="adm-q-p-label">নির্বাচিত Gemini</span></div><div id="adm-q-p" class="adm-metric-value">০ / ৪৫০</div><div class="adm-progress"><span id="adm-q-p-bar"></span></div><div id="adm-q-p-rem" class="adm-quota-remaining"></div><div id="adm-q-p-warning" class="adm-quota-warning" aria-live="polite"></div></div>
+            <div class="adm-metric"><div class="adm-metric-label"><i class="fa-solid fa-calendar-day"></i> আজকের তারিখ</div><div id="adm-q-date" class="adm-metric-value" style="font-size:16px">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="adm-tab-posts" class="adm-tab adm-hidden">
+        <div class="adm-card">
+          <h2 class="adm-title">পোস্ট ও কাস্টম কম্পোজার</h2>
+          <div class="adm-form-grid">
+            <div class="adm-field"><label for="adm-post-page">পেজ</label><select id="adm-post-page" class="adm-select"><option value="P1">JustAnwarul</option><option value="P2">বাঁশহাটা ফাউন্ডেশন</option><option value="P3">Anwarul Tech</option><option value="P4">Al Hikmah Vista</option><option value="P5">আজকের বাংলাদেশ</option></select></div>
+            <div class="adm-field"><label for="adm-post-time">শিডিউল সময় (ঐচ্ছিক)</label><input id="adm-post-time" class="adm-input" type="datetime-local"></div>
+            <div class="adm-field"><label for="adm-post-image-mode">ছবির মোড</label><select id="adm-post-image-mode" class="adm-select"><option value="PAGE_DEFAULT">পেজের সেটিং অনুসরণ করুন</option><option value="WITH_IMAGE">ছবিসহ</option><option value="TEXT_ONLY">শুধু লেখা</option><option value="RANDOM_MIX">এলোমেলো মিশ্রণ</option></select></div>
+          </div>
+          <div class="adm-field"><label for="adm-caption">ক্যাপশন</label><textarea id="adm-caption" class="adm-textarea" placeholder="বাংলায় পোস্ট লিখুন"></textarea></div>
+          <div class="adm-form-grid">
+            <div class="adm-field"><label for="adm-image-prompt">ছবির প্রম্পট (ঐচ্ছিক)</label><input id="adm-image-prompt" class="adm-input" placeholder="যেমন: সবুজ পরিবেশে শিক্ষাসেবা"></div>
+            <div class="adm-field"><label for="adm-image-url">ছবির URL (ঐচ্ছিক)</label><input id="adm-image-url" class="adm-input" type="url"></div>
+          </div>
+          <div class="adm-actions">
+            <label class="adm-pill"><input id="adm-post-instagram" type="checkbox"> Instagram-এও পোস্ট করুন</label>
+            <button id="adm-generate-image" class="adm-btn adm-btn-secondary">Cloudflare AI ছবি তৈরি করুন</button>
+            <button id="adm-ai-preview" class="adm-btn adm-btn-secondary">AI অটো-পোস্ট প্রিভিউ</button>
+          </div>
+          <div style="margin-top:12px"><img id="adm-image-preview" class="adm-preview adm-hidden" alt="তৈরি করা ছবি"></div>
+          <div class="adm-actions" style="margin-top:12px">
+            <button id="adm-post-now" class="adm-btn">এখনই পোস্ট করুন</button>
+            <button id="adm-post-schedule" class="adm-btn adm-btn-secondary">শিডিউল করুন</button>
+          </div>
+        </div>
+        <div class="adm-card"><div class="adm-toolbar"><h2 class="adm-title" style="margin:0">পোস্টের তালিকা ও কার্যবিবরণী</h2><button id="adm-post-refresh" class="adm-btn adm-btn-secondary adm-btn-small">হালনাগাদ</button></div><div id="adm-post-table" class="adm-table-wrap"></div></div>
+      </div>
+
+      <div id="adm-tab-replies" class="adm-tab adm-hidden">
+        <div class="adm-card">
+          <div class="adm-toolbar"><h2 class="adm-title" style="margin:0">রিপ্লাই লগ</h2><div class="adm-actions">
+            <select id="adm-reply-page" class="adm-select"><option value="P1">JustAnwarul</option><option value="P2">বাঁশহাটা ফাউন্ডেশন</option><option value="P3">Anwarul Tech</option><option value="P4">Al Hikmah Vista</option><option value="P5">আজকের বাংলাদেশ</option></select>
+            <button id="adm-reply-check" class="adm-btn">এখনই কমেন্ট ও ইনবক্স চেক করুন</button>
+          </div></div>
+          <div id="adm-reply-table" class="adm-table-wrap"></div>
+        </div>
+      </div>
+
+      <div id="adm-tab-expenses" class="adm-tab adm-hidden">
+        <div class="adm-card">
+          <div class="adm-toolbar">
+            <b><i class="fa-solid fa-calendar-days"></i> মাস সিলেক্টর (গত ১২ মাস)</b>
+            <button type="button" id="adm-exp-pdf" class="adm-btn adm-btn-pdf adm-btn-small"><i class="fa-solid fa-file-pdf"></i> পিডিএফ ডাউনলোড</button>
+          </div>
+          <div id="adm-exp-month-pills" class="adm-month-pills" role="tablist" aria-label="মাস নির্বাচন"></div>
+        </div>
+
+        <div class="adm-card">
+          <h2 class="adm-title"><i class="fa-solid fa-coins"></i> <span id="adm-exp-summary-title">চলতি মাসের হিসাব</span></h2>
+          <div class="adm-grid-3" id="adm-expense-metrics"></div>
+          <div class="adm-income-expense">
+            <b><i class="fa-solid fa-scale-balanced"></i> মাসিক আয় বনাম ব্যয়</b>
+            <div class="adm-income-expense-track"><span id="adm-income-bar" class="adm-income-part" style="width:0"></span><span id="adm-expense-bar" class="adm-expense-part" style="width:0"></span></div>
+            <small id="adm-income-expense-label" class="adm-muted"></small>
+          </div>
+          <div id="adm-expense-breakdown"></div>
+        </div>
+
+        <div class="adm-card">
+          <h2 class="adm-title"><i class="fa-solid fa-book"></i> ব্যক্তিগত টালি খাতা / দৈনন্দিন লেনদেন</h2>
+          <div class="adm-preset-group">
+            <span class="adm-preset-label"><i class="fa-solid fa-minus-circle"></i> ব্যয় (Expenses) প্রিসেট:</span>
+            <div class="adm-quick-tags">
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="ইন্টারনেট বিল">ইন্টারনেট বিল</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="বিদ্যুৎ বিল">বিদ্যুৎ বিল</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="ছেলে/মেয়ের স্কুলের খরচ">ছেলে/মেয়ের স্কুলের খরচ</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="বাসা ভাড়া">বাসা ভাড়া</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="বাজার ও খাবার">বাজার ও খাবার</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="যাতায়াত">যাতায়াত</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="চিকিৎসা">চিকিৎসা</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="অফিস খরচ">অফিস খরচ</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-expense" data-preset-type="EXPENSE" data-quick-tag="অন্যান্য">অন্যান্য</button>
+            </div>
+          </div>
+          <div class="adm-preset-group">
+            <span class="adm-preset-label"><i class="fa-solid fa-plus-circle"></i> আয় (Income) প্রিসেট:</span>
+            <div class="adm-quick-tags">
+              <button type="button" class="adm-quick-tag adm-quick-tag-income" data-preset-type="INCOME" data-quick-tag="চাকরির বেতন">চাকরির বেতন</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-income" data-preset-type="INCOME" data-quick-tag="ফ্রিল্যান্সিং/ব্যবসা">ফ্রিল্যান্সিং/ব্যবসা</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-income" data-preset-type="INCOME" data-quick-tag="বোনাস">বোনাস</button>
+              <button type="button" class="adm-quick-tag adm-quick-tag-income" data-preset-type="INCOME" data-quick-tag="অন্যান্য আয়">অন্যান্য আয়</button>
+            </div>
+          </div>
+          <div class="adm-form-grid">
+            <div class="adm-field"><label for="adm-exp-type">ধরন</label><select id="adm-exp-type" class="adm-select"><option value="EXPENSE">ব্যয় (EXPENSE)</option><option value="INCOME">আয় (INCOME)</option></select></div>
+            <div class="adm-field"><label for="adm-exp-category">ক্যাটাগরি</label><select id="adm-exp-category" class="adm-select"><option value="personal">ব্যক্তিগত</option><option value="job">চাকরি</option></select></div>
+            <div class="adm-field"><label for="adm-exp-date">তারিখ</label><input id="adm-exp-date" type="date" class="adm-input"></div>
+            <div class="adm-field"><label for="adm-exp-amount">পরিমাণ (টাকা)</label><input id="adm-exp-amount" type="number" min="0.01" step="0.01" class="adm-input" placeholder="0.00"></div>
+            <div class="adm-field"><label for="adm-exp-item">বিবরণ (প্রিসেট বা কাস্টম)</label><input id="adm-exp-item" class="adm-input" placeholder="যেমন: বাজার ও খাবার"></div>
+            <div class="adm-field"><label for="adm-exp-note">দৈনন্দিন নোট (ঐচ্ছিক)</label><input id="adm-exp-note" class="adm-input" placeholder="বিস্তারিত নোট লিখুন..."></div>
+          </div>
+          <button id="adm-exp-save" type="button" class="adm-btn"><i class="fa-solid fa-floppy-disk"></i> লেনদেন সংরক্ষণ</button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-toolbar">
+            <h2 class="adm-title" style="margin:0"><i class="fa-solid fa-list-ul"></i> লেনদেন তালিকা</h2>
+            <button id="adm-exp-refresh" type="button" class="adm-btn adm-btn-secondary adm-btn-small"><i class="fa-solid fa-rotate"></i> রিফ্রেশ</button>
+          </div>
+          <div id="adm-exp-table" class="adm-ledger-desktop adm-table-wrap"></div>
+          <div id="adm-exp-cards" class="adm-ledger-mobile"></div>
+        </div>
+      </div>
+
+      <div id="adm-tab-kb" class="adm-tab adm-hidden">
+        <div class="adm-card">
+          <h2 id="adm-kb-title" class="adm-title">বাঁশহাটা ফাউন্ডেশন তথ্যভান্ডার</h2>
+          <div class="adm-form-grid">
+            <div class="adm-field"><label for="adm-kb-category">বিষয়</label><input id="adm-kb-category" class="adm-input"></div>
+            <div class="adm-field"><label for="adm-kb-keywords">কীওয়ার্ড</label><input id="adm-kb-keywords" class="adm-input"></div>
+          </div>
+          <div class="adm-field"><label for="adm-kb-info">অফিসিয়াল তথ্য</label><textarea id="adm-kb-info" class="adm-textarea"></textarea></div>
+          <button id="adm-kb-add" class="adm-btn">তথ্য যোগ করুন</button>
+          <div class="adm-divider"></div>
+          <div class="adm-field"><label for="adm-kb-urls">তথ্যের URL (প্রতি লাইনে একটি)</label><textarea id="adm-kb-urls" class="adm-textarea"></textarea></div>
+          <button id="adm-kb-fetch" class="adm-btn adm-btn-secondary">URL থেকে তথ্য যোগ করুন</button>
+          <div class="adm-field" style="margin-top:12px"><label for="adm-kb-text">সংযুক্ত তথ্যভান্ডারের লেখা</label><textarea id="adm-kb-text" class="adm-textarea"></textarea></div>
+          <button id="adm-kb-save-text" class="adm-btn adm-btn-secondary">তথ্যভান্ডারের লেখা সংরক্ষণ</button>
+        </div>
+        <div class="adm-card"><div id="adm-kb-table" class="adm-table-wrap"></div></div>
+      </div>
+
+      <div id="adm-tab-reports" class="adm-tab adm-hidden">
+        <div class="adm-card">
+          <h2 class="adm-title">ডেইলি রিপোর্ট</h2>
+          <div class="adm-actions"><button id="adm-report-email" class="adm-btn">ইমেইলে রিপোর্ট পাঠান</button><button id="adm-report-telegram" class="adm-btn adm-btn-secondary">Telegram-এ রিপোর্ট পাঠান</button><button id="adm-report-refresh" class="adm-btn adm-btn-secondary">রিপোর্ট রিফ্রেশ</button></div>
+        </div>
+        <div class="adm-card"><div id="adm-report-table" class="adm-table-wrap"></div></div>
+      </div>
+
+      <div id="adm-tab-settings" class="adm-tab adm-hidden">
+        <div class="adm-card">
+          <div class="adm-toolbar"><h2 id="adm-settings-page-title" class="adm-title" style="margin:0"><i class="fa-solid fa-gear"></i> নির্বাচিত পেজের সেটিংস</h2><button id="adm-test-connections" class="adm-btn adm-btn-secondary adm-btn-small"><i class="fa-solid fa-flask"></i> এই পেজ টেস্ট করুন</button></div>
+          <p class="adm-muted">গোপন কী-তে ●•••• দিয়ে mask দেখানো হয়। কী পরিবর্তন করতে নতুন মান লিখুন; আগের মান রাখতে field অপরিবর্তিত রাখুন।</p>
+          <div id="adm-settings-fields"></div>
+          <div class="adm-actions" style="margin-top:12px">
+            <button id="adm-settings-save" class="adm-btn">সেটিংস সংরক্ষণ</button>
+          </div>
+          <div id="adm-test-results" class="adm-muted" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div class="adm-footer"><span class="adm-footer-brand"><i class="fa-solid fa-shield-halved"></i> অ্যাডমিন কন্ট্রোল প্যানেল</span> · <span>৫টি পেজ অটোমেশন ও ব্যক্তিগত টালি খাতা</span> · <b>Md Anwarul Islam</b></div>
+    </div>
+  </div>
+
+  <div id="adm-login-overlay" class="adm-overlay" aria-live="polite"><div class="adm-overlay-card"><div class="adm-spinner"></div><b>পিন যাচাই করা হচ্ছে...</b></div></div>
+  <div id="adm-logout-overlay" class="adm-overlay" aria-live="polite"><div class="adm-overlay-card"><div class="adm-spinner"></div><b>নিরাপদে লগআউট হচ্ছে...</b></div></div>
+
+  <div id="adm-profile-modal" class="adm-overlay" role="dialog" aria-modal="true" aria-labelledby="adm-profile-title">
+    <div class="adm-modal-card">
+      <div class="adm-toolbar"><h2 id="adm-profile-title" class="adm-title"><i class="fa-solid fa-user-pen"></i> প্রোফাইল ও নিরাপত্তা</h2><button type="button" id="adm-profile-close" class="adm-btn adm-btn-secondary adm-btn-small" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="adm-grid-2" style="align-items:center;margin-bottom:12px"><div><div id="adm-avatar-preview" class="adm-profile-avatar" style="width:76px;height:76px;font-size:30px"><span class="adm-user-avatar-fallback">আ</span></div></div><div class="adm-muted">ছবির URL দিলেই বৃত্তাকার preview দেখা যাবে। URL খালি বা অকার্যকর হলে নামের প্রথম অক্ষর দেখাবে।</div></div>
+      <div class="adm-field"><label for="adm-profile-name">Display Name</label><input id="adm-profile-name" class="adm-input"></div>
+      <div class="adm-field"><label for="adm-profile-tagline">Tagline</label><input id="adm-profile-tagline" class="adm-input"></div>
+      <div class="adm-field"><label for="adm-profile-avatar-url">Profile Picture URL</label><input id="adm-profile-avatar-url" type="url" class="adm-input"></div>
+      <div class="adm-divider"></div>
+      <div class="adm-field"><label for="adm-profile-current-password">বর্তমান অ্যাক্সেস পিন (পিন বদলাতে আবশ্যক)</label><input id="adm-profile-current-password" type="password" class="adm-input" autocomplete="current-password"></div>
+      <div class="adm-field"><label for="adm-new-password">নতুন অ্যাক্সেস পিন (কমপক্ষে ৪ অক্ষর)</label><input id="adm-new-password" type="password" class="adm-input" autocomplete="new-password"></div>
+      <button type="button" id="adm-profile-save" class="adm-btn"><i class="fa-solid fa-floppy-disk"></i> প্রোফাইল সংরক্ষণ</button>
+      <button type="button" id="adm-credentials-save" class="adm-btn adm-btn-secondary">পিন পরিবর্তন</button>
+    </div>
+  </div>
+  <div id="adm-global-modal" class="adm-overlay" role="dialog" aria-modal="true" aria-labelledby="adm-global-title">
+    <div class="adm-modal-card">
+      <div class="adm-toolbar"><h2 id="adm-global-title" class="adm-title" style="margin:0"><i class="fa-solid fa-sliders"></i> গ্লোবাল, রিপোর্ট ও ট্রিগার সেটিংস</h2><button type="button" id="adm-global-close" class="adm-btn adm-btn-secondary adm-btn-small" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="adm-global-fields" class="adm-form-grid"></div>
+      <div class="adm-actions" style="margin-top:12px">
+        <button type="button" id="adm-global-save" class="adm-btn"><i class="fa-solid fa-floppy-disk"></i> গ্লোবাল সেটিংস সংরক্ষণ</button>
+        <button type="button" id="adm-install-triggers" class="adm-btn adm-btn-secondary"><i class="fa-solid fa-clock"></i> ৫ মিনিটের polling trigger চালু করুন</button>
+        <button type="button" id="adm-global-test-all" class="adm-btn adm-btn-secondary"><i class="fa-solid fa-flask"></i> সব সংযোগ টেস্ট</button>
+      </div>
+      <div id="adm-global-test-results" class="adm-muted" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div id="adm-toast" class="adm-toast adm-hidden"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.getElementById("adm-root"), token="";
+  var secretPattern=/(?:TOKEN|API_KEY)$/;
+  var pages=[
+    {id:"P1",name:"JustAnwarul",color:"#037053",accent:"#e9f5ef",icon:"fa-user"},
+    {id:"P2",name:"বাঁশহাটা ফাউন্ডেশন",color:"#167a55",accent:"#edf7ef",icon:"fa-hand-holding-heart"},
+    {id:"P3",name:"Anwarul Tech",color:"#1769aa",accent:"#edf5fc",icon:"fa-microchip"},
+    {id:"P4",name:"Al Hikmah Vista",color:"#6650a4",accent:"#f3f0fa",icon:"fa-mosque"},
+    {id:"P5",name:"আজকের বাংলাদেশ",color:"#8a4c23",accent:"#fbf2ea",icon:"fa-landmark"}
+  ];
+  var selectedPage="P1",selectedSwitch="DASHBOARD",dashboardCache=null,selectedExpMonth="",lastExpenseReport=null;
+  var kbTabLabels={P1:"ব্যক্তিগত তথ্য",P2:"ফাউন্ডেশন তথ্য",P3:"টেক তথ্য",P4:"হিকমা তথ্য",P5:"বাংলাদেশ তথ্য"};
+  var kbTitleLabels={P1:"JustAnwarul তথ্যভান্ডার",P2:"বাঁশহাটা ফাউন্ডেশন তথ্যভান্ডার",P3:"Anwarul Tech তথ্যভান্ডার",P4:"Al Hikmah Vista তথ্যভান্ডার",P5:"আজকের বাংলাদেশ তথ্যভান্ডার"};
+  var featureLabels=[
+    ["ENABLE_AI_POST","Facebook AI Post","fa-robot"],["ENABLE_IG_POST","Instagram Auto-Post","fa-camera"],
+    ["ENABLE_COMMENT_REPLY","Comment Reply","fa-comment-dots"],["ENABLE_INBOX_REPLY","Inbox Reply","fa-inbox"]
+  ];
+  var settingsFields=[
+    ["MASTER_AUTOMATION_PAUSED","সব পেজ অটো Pause (true/false)"],["REPLY_DELAY_MIN_SEC","রিপ্লাইয়ের সর্বনিম্ন বিরতি (সেকেন্ড)"],
+    ["REPLY_DELAY_MAX_SEC","রিপ্লাইয়ের সর্বোচ্চ বিরতি (সেকেন্ড)"],["REPORT_EMAIL","রিপোর্টের ইমেইল"],
+    ["ENABLE_DAILY_EMAIL","দৈনিক ইমেইল চালু (true/false)"],["TELEGRAM_BOT_TOKEN","Telegram Bot Token"],
+    ["TELEGRAM_CHAT_ID","Telegram Chat ID"],["ENABLE_DAILY_TELEGRAM","দৈনিক Telegram চালু (true/false)"],
+    ["MONTHLY_PERSONAL_BUDGET","মাসিক ব্যক্তিগত বাজেট"],["MONTHLY_JOB_BUDGET","মাসিক চাকরির বাজেট"]
+  ];
+  var pageFieldLabels={
+    FB_PAGE_ID:"Facebook Page ID",FB_ACCESS_TOKEN:"Facebook Access Token",IG_USER_ID:"Instagram User ID (ঐচ্ছিক)",
+    GEMINI_API_KEY:"Gemini API Key",CF_ACCOUNT_ID:"Cloudflare Account ID",CF_API_TOKEN:"Cloudflare API Token",
+    IMAGE_MODE:"পোস্টে ছবি তৈরি হবে কিনা?",WEBSITE_URL:"Website URL",BRAND_TAGS:"Brand Tags",
+    TOPICS:"AI পোস্টের বিষয়",NICHE_PROMPT:"পেজের বিশেষায়িত নির্দেশনা",REPLY_INSTRUCTION:"Reply Instruction (কেমন উত্তর দেবে)",
+    SCHEDULE_MODE:"শিডিউল মোড",FIXED_TIMES:"Fixed সময় (HH:mm, কমা দিয়ে আলাদা)"
+  };
+  var pageEssentialSections=[
+    {title:"API ও কানেকশন",icon:"fa-plug",keys:["FB_PAGE_ID","FB_ACCESS_TOKEN","IG_USER_ID","GEMINI_API_KEY","CF_ACCOUNT_ID","CF_API_TOKEN"]},
+    {title:"কনটেন্ট, ছবি ও নির্দেশনা",icon:"fa-pen-nib",keys:["IMAGE_MODE","WEBSITE_URL","BRAND_TAGS","TOPICS","NICHE_PROMPT","REPLY_INSTRUCTION"]},
+    {title:"পোস্টের সময়সূচি",icon:"fa-clock",keys:["SCHEDULE_MODE","FIXED_TIMES"]}
+  ];
+  pages.forEach(function(page){
+    Object.keys(pageFieldLabels).forEach(function(suffix){settingsFields.push([page.id+"_"+suffix,pageFieldLabels[suffix]]);});
+  });
+  var globalKeys=["MASTER_AUTOMATION_PAUSED","REPLY_DELAY_MIN_SEC","REPLY_DELAY_MAX_SEC"];
+  var reportKeys=["REPORT_EMAIL","ENABLE_DAILY_EMAIL","TELEGRAM_BOT_TOKEN","TELEGRAM_CHAT_ID","ENABLE_DAILY_TELEGRAM","MONTHLY_PERSONAL_BUDGET","MONTHLY_JOB_BUDGET"];
+  var settingsGroups=[];
+  pages.forEach(function(page){var keys=settingsFields.filter(function(field){return field[0].indexOf(page.id+"_")===0;}).map(function(field){return field[0];});
+    settingsGroups.push({scope:page.id,title:"পেজ "+page.id.slice(1)+" — "+page.name,keys:keys});});
+  var tableHeaders={
+    ID:"আইডি",Time:"সময়",Page:"পেজ",Mode:"ধরন",Topic_Or_Caption:"পোস্টের লেখা",
+    Image_Prompt:"ছবির লিংক",Schedule_Time:"নির্ধারিত সময়",FB_Status:"Facebook-এর অবস্থা",
+    FB_Post_ID_Or_Error:"Facebook-এর ফলাফল",IG_Status:"Instagram-এর অবস্থা",Image_Mode:"ছবির মোড",
+    Type:"ধরন",Target_ID:"লক্ষ্য আইডি",User_Message:"ব্যবহারকারীর বার্তা",AI_Reply:"স্বয়ংক্রিয় উত্তর",Status:"অবস্থা",
+    Category:"ক্যাটাগরি",Keywords:"কীওয়ার্ড",Official_Info:"অনুমোদিত তথ্য",Updated_At:"হালনাগাদের সময়",
+    Date:"তারিখ",Item:"বিবরণ",Amount:"পরিমাণ",Note:"নোট",Month_Key:"মাস",
+    Personal_Posts:"ব্যক্তিগত পোস্ট",Foundation_Posts:"ফাউন্ডেশন পোস্ট",
+    Personal_Replies:"ব্যক্তিগত রিপ্লাই",Foundation_Replies:"ফাউন্ডেশন রিপ্লাই",
+    P1_Posts:"P1 পোস্ট",P2_Posts:"P2 পোস্ট",P3_Posts:"P3 পোস্ট",P4_Posts:"P4 পোস্ট",P5_Posts:"P5 পোস্ট",
+    P1_Replies:"P1 রিপ্লাই",P2_Replies:"P2 রিপ্লাই",P3_Replies:"P3 রিপ্লাই",P4_Replies:"P4 রিপ্লাই",P5_Replies:"P5 রিপ্লাই",
+    Today_Income:"আজকের আয়",Today_Expense:"আজকের ব্যয়",Current_Balance:"বর্তমান ব্যালেন্স",Summary_Text:"সারসংক্ষেপ"
+  };
+
+  function byId(id){return document.getElementById(id);}
+  function dec(s){return String(s==null?"":s).replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));});}
+  function esc(value){return dec(value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c];});}
+  function setHtml(target,markup){target.innerHTML=dec(markup);}
+  function ensureButtonIcons(scope){
+    scope.querySelectorAll("button").forEach(function(button){
+      if(button.classList.contains("adm-profile-trigger")||button.classList.contains("adm-profile-avatar"))return;
+      if(button.querySelector("i"))return;
+      var label=dec(button.textContent||"").toLowerCase(),icon="fa-circle";
+      if(/লগইন|login|খুলুন/.test(label))icon="fa-right-to-bracket";
+      else if(/logout|লগআউট/.test(label))icon="fa-arrow-right-from-bracket";
+      else if(/টেস্ট|পরীক্ষা/.test(label))icon="fa-flask";
+      else if(/সংরক্ষণ|save/.test(label))icon="fa-floppy-disk";
+      else if(/যোগ|add/.test(label))icon="fa-plus";
+      else if(/মুছ|delete/.test(label))icon="fa-trash";
+      else if(/রিফ্রেশ|হালনাগাদ|refresh/.test(label))icon="fa-rotate";
+      else if(/পোস্ট|প্রকাশ|post/.test(label))icon="fa-paper-plane";
+      else if(/রিপোর্ট|report/.test(label))icon="fa-chart-line";
+      else if(/তথ্য|knowledge/.test(label))icon="fa-book-open";
+      else if(/প্রোফাইল|profile/.test(label))icon="fa-user-pen";
+      var element=document.createElement("i");element.className="fa-solid "+icon;
+      button.insertBefore(element,button.firstChild);
+    });
+  }
+  ensureButtonIcons(root);
+  function toast(message,error){
+    var el=byId("adm-toast");el.textContent=dec(message);el.className="adm-toast"+(error?" adm-error":"");
+    clearTimeout(el._timer);el._timer=setTimeout(function(){el.className="adm-toast adm-hidden";},4500);
+  }
+  function bn(value){var n=Number(value||0);return (isFinite(n)?n:0).toLocaleString("bn-BD");}
+  function dhakaMonth(date){
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit"}).formatToParts(date||new Date()),values={};
+    parts.forEach(function(part){if(part.type!=="literal")values[part.type]=part.value;});
+    return values.year+"-"+values.month;
+  }
+  function shiftMonth(value,delta){
+    var parts=String(value||dhakaMonth()).split("-"),date=new Date(Date.UTC(Number(parts[0]),Number(parts[1])-1+delta,1));
+    return date.getUTCFullYear()+"-"+String(date.getUTCMonth()+1).padStart(2,"0");
+  }
+  function formatMonthBnShort_(ym){
+    var parts=String(ym||dhakaMonth()).split("-");
+    if(parts.length!==2)return ym;
+    var d=new Date(Date.UTC(Number(parts[0]),Number(parts[1])-1,1));
+    try{return new Intl.DateTimeFormat("bn-BD",{month:"long",year:"numeric",timeZone:"UTC"}).format(d);}
+    catch(_){return ym;}
+  }
+  function setProfileAvatar(name,url,target){
+    var first=Array.from(dec(name||"আনোয়ারুল ইসলাম"))[0]||"আ";
+    setHtml(target,url?'<img src="'+esc(url)+'" alt="Admin avatar">':'<span class="adm-user-avatar-fallback">'+esc(first)+'</span>');
+    var image=target.querySelector("img");
+    if(image)image.addEventListener("error",function(){
+      if(!target.contains(image))return;
+      var currentName=target.id==="adm-avatar-preview"?byId("adm-profile-name").value:name;
+      var currentFirst=Array.from(dec(currentName||"আনোয়ারুল ইসলাম"))[0]||"আ";
+      setHtml(target,'<span class="adm-user-avatar-fallback">'+esc(currentFirst)+'</span>');
+    },{once:true});
+  }
+  function renderGreeting(profile){
+    var hour=Number(new Intl.DateTimeFormat("en-US",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Dhaka"}).format(new Date()));
+    var greeting=hour<5?"শুভ রাত্রি":hour<12?"শুভ সকাল":hour<15?"শুভ দুপুর":hour<18?"শুভ বিকেল":hour<20?"শুভ সন্ধ্যা":"শুভ রাত্রি";
+    var date;try{date=new Date().toLocaleDateString("bn-BD-u-ca-bengali",{timeZone:"Asia/Dhaka",weekday:"long",year:"numeric",month:"long",day:"numeric"});}
+    catch(_){date=new Date().toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka"});}
+    var time=new Date().toLocaleTimeString("bn-BD",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit"});
+    setHtml(byId("adm-greeting"),'<strong><i class="fa-solid fa-sun"></i> '+esc(greeting)+', '+esc(profile.display_name||"আনোয়ারুল ইসলাম")+'!</strong><div>'+esc(date)+" · "+esc(time)+" (ঢাকা সময়)"+'</div>');
+    byId("adm-greeting").classList.remove("adm-hidden");
+  }
+  function updateKbTabLabels_(page){
+    var label=kbTabLabels[page]||"ফাউন্ডেশন তথ্য";
+    root.querySelectorAll(".adm-kb-tab-label").forEach(function(node){node.textContent=dec(label);});
+    var kbTitle=byId("adm-kb-title");
+    if(kbTitle)kbTitle.textContent=dec(kbTitleLabels[page]||"বাঁশহাটা ফাউন্ডেশন তথ্যভান্ডার");
+  }
+  function renderPagePills(data){
+    var pageData=data||pages.map(function(page){return {id:page.id,name:page.name,active:false};});
+    var dashPill='<button type="button" class="adm-page-pill adm-page-pill-dash'+(selectedSwitch==="DASHBOARD"?" adm-active":"")+'" data-page-id="DASHBOARD" role="tab" aria-selected="'+(selectedSwitch==="DASHBOARD")+'"><i class="fa-solid fa-chart-pie"></i> ড্যাশবোর্ড</button>';
+    var expensePill='<button type="button" class="adm-page-pill adm-page-pill-expense'+(selectedSwitch==="EXPENSE"?" adm-active":"")+'" data-page-id="EXPENSE" role="tab" aria-selected="'+(selectedSwitch==="EXPENSE")+'"><i class="fa-solid fa-wallet"></i> খরচ ও লেনদেন</button>';
+    var fbPills=pageData.map(function(page){
+      var config=pages.filter(function(item){return item.id===page.id;})[0]||pages[0];
+      return '<button type="button" class="adm-page-pill'+(selectedSwitch===page.id?" adm-active":"")+'" data-page-id="'+esc(page.id)+'" role="tab" aria-selected="'+(selectedSwitch===page.id)+'"><span class="adm-status-dot'+(page.active?" adm-live":"")+'"></span><i class="fa-solid '+esc(page.icon||config.icon)+'"></i> '+esc(page.name)+'</button>';
+    }).join("");
+    setHtml(byId("adm-page-pills"),dashPill+expensePill+fbPills);
+    ensureButtonIcons(byId("adm-page-pills"));
+    var activeLabel=selectedSwitch==="DASHBOARD"?"ড্যাশবোর্ড":(selectedSwitch==="EXPENSE"?"খরচ ও লেনদেন":((pageData.filter(function(page){return page.id===selectedPage;})[0]||{}).name||selectedPage));
+    byId("adm-selected-page-label").textContent=dec(activeLabel);
+    root.querySelectorAll("[data-page-id]").forEach(function(button){
+      button.addEventListener("click",function(){setSelectedPage(this.getAttribute("data-page-id"));});
+    });
+    applyPageTheme_(pageData);
+  }
+  function applyPageTheme_(data){
+    if(selectedSwitch==="DASHBOARD"){
+      root.setAttribute("data-active-page","DASHBOARD");
+      root.style.setProperty("--adm-green","#037053");
+      root.style.setProperty("--adm-green-dark","#006a4e");
+      root.style.setProperty("--adm-mint","#f3f7f5");
+      root.style.setProperty("--adm-page-primary","#0f766e");
+      root.style.setProperty("--adm-page-accent","#f0fdfa");
+      setHtml(byId("adm-page-context"),'<i class="fa-solid fa-chart-pie"></i><span>ড্যাশবোর্ড — ৫টি পেজের অটোমেশন, দৈনিক AI কোটা এবং চলতি মাসের খরচ ও আয়ের সারসংক্ষেপ।</span>');
+      return;
+    }
+    if(selectedSwitch==="EXPENSE"){
+      root.setAttribute("data-active-page","EXPENSE");
+      root.style.setProperty("--adm-green","#b45309");
+      root.style.setProperty("--adm-green-dark","#92400e");
+      root.style.setProperty("--adm-mint","#fffbeb");
+      root.style.setProperty("--adm-page-primary","#b45309");
+      root.style.setProperty("--adm-page-accent","#fef3c7");
+      setHtml(byId("adm-page-context"),'<i class="fa-solid fa-wallet"></i><span>খরচ ও লেনদেন — ব্যক্তিগত টালি খাতা, মাসভিত্তিক হিসাব ও PDF বিবরণী।</span>');
+      return;
+    }
+    var config=(data||[]).filter(function(page){return page.id===selectedPage;})[0]||pages.filter(function(page){return page.id===selectedPage;})[0]||pages[0];
+    root.setAttribute("data-active-page",selectedPage);
+    var color=/^#[0-9a-f]{6}$/i.test(config.color||"")?config.color:"#037053";
+    var accent=/^#[0-9a-f]{6}$/i.test(config.accent||"")?config.accent:"#e9f5ef";
+    root.style.setProperty("--adm-green",color);
+    root.style.setProperty("--adm-green-dark",color);
+    root.style.setProperty("--adm-mint",accent);
+    root.style.setProperty("--adm-page-primary",color);
+    root.style.setProperty("--adm-page-accent",accent);
+    var label=(data||[]).filter(function(page){return page.id===selectedPage;})[0]||config;
+    setHtml(byId("adm-page-context"),'<i class="fa-solid fa-circle-info"></i><span>'+esc(label.name||selectedPage)+' — নির্বাচিত পেজের পোস্ট, রিপ্লাই ও অটোমেশন এখানে দেখুন।'+(label.niche?' '+esc(label.niche):'')+'</span>');
+  }
+  function setSelectedPage(page){
+    if(page==="DASHBOARD"){
+      selectedSwitch="DASHBOARD";
+      byId("adm-fb-nav").classList.add("adm-hidden");
+      byId("adm-fb-mobile-nav").classList.add("adm-hidden");
+      byId("adm-more-drawer").classList.add("adm-hidden");
+      root.querySelectorAll(".adm-tab").forEach(function(tab){tab.className="adm-tab adm-hidden";});
+      byId("adm-tab-dashboard").className="adm-tab";
+      renderPagePills(dashboardCache&&dashboardCache.pages);
+      loadDashboard();
+      return;
+    }
+    if(page==="EXPENSE"){
+      selectedSwitch="EXPENSE";
+      byId("adm-fb-nav").classList.add("adm-hidden");
+      byId("adm-fb-mobile-nav").classList.add("adm-hidden");
+      byId("adm-more-drawer").classList.add("adm-hidden");
+      root.querySelectorAll(".adm-tab").forEach(function(tab){tab.className="adm-tab adm-hidden";});
+      byId("adm-tab-expenses").className="adm-tab";
+      renderPagePills(dashboardCache&&dashboardCache.pages);
+      renderMonthPills_();
+      loadExpenses();
+      return;
+    }
+    if(!/^P[1-5]$/.test(String(page)))return;
+    var wasNonPage=(selectedSwitch==="EXPENSE"||selectedSwitch==="DASHBOARD");
+    selectedSwitch=page;
+    selectedPage=page;
+    byId("adm-fb-nav").classList.remove("adm-hidden");
+    byId("adm-fb-mobile-nav").classList.remove("adm-hidden");
+    updateKbTabLabels_(page);
+    if(wasNonPage){
+      root.querySelectorAll(".adm-nav-btn[data-tab]").forEach(function(node){node.classList.toggle("adm-active",node.getAttribute("data-tab")==="switchboard");});
+      root.querySelectorAll(".adm-tab").forEach(function(tab){tab.className="adm-tab adm-hidden";});
+      byId("adm-tab-switchboard").className="adm-tab";
+    }
+    byId("adm-post-page").value=page;byId("adm-reply-page").value=page;
+    renderPagePills(dashboardCache&&dashboardCache.pages);renderSwitches(dashboardCache&&dashboardCache.settings);
+    loadDashboard();
+    if(!byId("adm-tab-posts").classList.contains("adm-hidden"))loadPosts();
+    if(!byId("adm-tab-replies").classList.contains("adm-hidden"))loadReplyLogs();
+    if(!byId("adm-tab-settings").classList.contains("adm-hidden"))loadSettings();
+  }
+  function renderAlerts(alerts){
+    var list=alerts||[];
+    var badge=byId("adm-alert-count");
+    badge.textContent=dec(bn(list.length));badge.classList.toggle("adm-hidden",!list.length);
+    setHtml(byId("adm-alert-list"),list.length?list.map(function(alert){
+      var icon=alert.type==="quota"?"fa-chart-pie":alert.type==="contact"?"fa-phone":"fa-triangle-exclamation";
+      return '<div class="adm-alert-item"><i class="fa-solid '+icon+'"></i>'+esc(alert.message)+'</div>';
+    }).join(""):'<div class="adm-alert-item adm-muted"><i class="fa-solid fa-circle-check"></i>আজ কোনো সতর্কতা নেই।</div>');
+  }
+  function renderMasterPause(paused){
+    var button=byId("adm-master-pause");
+    button.dataset.paused=paused?"true":"false";
+    button.className="adm-btn adm-btn-small "+(paused?"adm-btn-secondary":"adm-btn-danger");
+    setHtml(button,paused?'<i class="fa-solid fa-play"></i> সব চালু করুন':'<i class="fa-solid fa-pause"></i> সব অটো বন্ধ');
+  }
+
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgSlQjKa64UO2AcOtU49Zk-x0YqIPFxNVXrIN9pBR4l6NBSNBTojLnboKQZwhQwX_IWw/exec";
+  function call(action,payload){
+    if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.indexOf("http")!==0){
+      return Promise.reject(new Error("index.html-এর ভেতরে APPS_SCRIPT_URL বসানো হয়নি।"));
+    }
+    return fetch(APPS_SCRIPT_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:action,token:token,payload:payload||{}})
+    })
+    .then(function(res){return res.text();})
+    .then(function(text){
+      var data;
+      try{data=JSON.parse(text);}
+      catch(_){throw new Error("Apps Script থেকে সঠিক JSON পাওয়া যায়নি। Web App URL এবং 'Anyone' অ্যাক্সেস যাচাই করুন।");}
+      if(!data||!data.ok)throw new Error((data&&data.error)||"অনুরোধ ব্যর্থ হয়েছে।");
+      return data;
+    });
+  }
+
+  function showApp(){
+    byId("adm-login").className="adm-card adm-login adm-hidden";byId("adm-app").className="";
+    ensureButtonIcons(root);
+    byId("adm-exp-date").value=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    if(!selectedExpMonth)selectedExpMonth=dhakaMonth();
+    byId("adm-post-page").value=selectedPage;byId("adm-reply-page").value=selectedPage;
+    updateKbTabLabels_(selectedPage);
+    renderMonthPills_();
+    if(selectedSwitch==="DASHBOARD"){
+      byId("adm-fb-nav").classList.add("adm-hidden");
+      byId("adm-fb-mobile-nav").classList.add("adm-hidden");
+      root.querySelectorAll(".adm-tab").forEach(function(tab){tab.className="adm-tab adm-hidden";});
+      byId("adm-tab-dashboard").className="adm-tab";
+    }
+    loadDashboard();renderPagePills();
+  }
+  token=sessionStorage.getItem("adm_session")||"";
+  if(token)showApp();
+  byId("adm-login-button").addEventListener("click",function(){
+    var keyVal=byId("adm-access-key").value;
+    if(!keyVal)return toast("অ্যাক্সেস পিন লিখুন।",true);
+    var button=this;button.disabled=true;byId("adm-login-overlay").classList.add("adm-visible");
+    call("login",{access_key:keyVal}).then(function(data){
+      token=data.token;sessionStorage.setItem("adm_session",token);byId("adm-access-key").value="";showApp();
+    }).catch(function(error){toast(error.message,true);}).finally(function(){button.disabled=false;byId("adm-login-overlay").classList.remove("adm-visible");});
+  });
+  byId("adm-access-key").addEventListener("keydown",function(event){if(event.key==="Enter")byId("adm-login-button").click();});
+  byId("adm-logout").addEventListener("click",function(){
+    byId("adm-logout-overlay").classList.add("adm-visible");
+    call("logout",{}).catch(function(error){toast(error.message,true);}).finally(function(){setTimeout(function(){sessionStorage.removeItem("adm_session");token="";byId("adm-app").className="adm-hidden";byId("adm-login").className="adm-card adm-login";byId("adm-logout-overlay").classList.remove("adm-visible");},180);});
+  });
+  function finishCredentialChange_(username){
+    byId("adm-logout-overlay").classList.add("adm-visible");
+    setTimeout(function(){
+      sessionStorage.removeItem("adm_session");token="";byId("adm-app").className="adm-hidden";
+      byId("adm-login").className="adm-card adm-login";byId("adm-access-key").value="";
+      byId("adm-profile-modal").classList.remove("adm-visible");byId("adm-new-password").value="";
+      byId("adm-logout-overlay").classList.remove("adm-visible");
+    },180);
+  }
+  byId("adm-avatar-button").addEventListener("click",function(){byId("adm-profile-modal").classList.add("adm-visible");});
+  byId("adm-edit-profile-btn").addEventListener("click",function(){byId("adm-profile-modal").classList.add("adm-visible");});
+  byId("adm-profile-close").addEventListener("click",function(){byId("adm-profile-modal").classList.remove("adm-visible");});
+  byId("adm-profile-modal").addEventListener("click",function(event){if(event.target===this)this.classList.remove("adm-visible");});
+  byId("adm-profile-avatar-url").addEventListener("input",function(){setProfileAvatar(byId("adm-profile-name").value,this.value,byId("adm-avatar-preview"));});
+  byId("adm-profile-name").addEventListener("input",function(){var preview=byId("adm-avatar-preview");if(!preview.querySelector("img"))setProfileAvatar(this.value,"",preview);});
+  byId("adm-alert-button").addEventListener("click",function(){byId("adm-alert-menu").classList.toggle("adm-hidden");});
+  document.addEventListener("click",function(event){if(!event.target.closest("#adm-root .adm-bell-wrap"))byId("adm-alert-menu").classList.add("adm-hidden");});
+  byId("adm-more-button").addEventListener("click",function(){byId("adm-more-drawer").classList.toggle("adm-hidden");});
+  byId("adm-master-pause").addEventListener("click",function(){
+    var next=this.dataset.paused!=="true";
+    call("settings_save",{values:{MASTER_AUTOMATION_PAUSED:next?"true":"false"}})
+      .then(function(){renderMasterPause(next);toast(next?"সব পেজের অটোমেশন Pause করা হয়েছে।":"সব পেজের অটোমেশন Resume করা হয়েছে।");loadDashboard();})
+      .catch(function(error){toast(error.message,true);});
+  });
+
+  function tableMarkup(headers,rows,actions){
+    if(!rows||!rows.length)return dec('<p class="adm-muted">কোনো তথ্য পাওয়া যায়নি।</p>');
+    return dec('<table class="adm-table"><thead><tr>'+headers.map(function(h){return "<th>"+esc(tableHeaders[h]||h)+"</th>";}).join("")+(actions?"<th>কার্যক্রম</th>":"")+'</tr></thead><tbody>'+
+      rows.map(function(row){return "<tr>"+row.map(function(cell){return "<td>"+esc(cell)+"</td>";}).join("")+(actions?'<td>'+actions(row)+'</td>':"")+"</tr>";}).join("")+"</tbody></table>");
+  }
+  function renderSwitches(settings){
+    settings=settings||{};
+    var page=(dashboardCache&&dashboardCache.pages||[]).filter(function(item){return item.id===selectedPage;})[0]||
+      pages.filter(function(item){return item.id===selectedPage;})[0]||pages[0];
+    setHtml(byId("adm-switches"),featureLabels.map(function(item){
+      var key=page.id+"_"+item[0];
+      return '<div class="adm-card adm-switch-card"><div class="adm-switch-row"><div><b><i class="fa-solid '+item[2]+'"></i> '+esc(item[1])+'</b><small>'+esc(page.name)+'</small></div><input class="adm-toggle" type="checkbox" aria-label="'+esc(item[1])+'" data-switch="'+key+'" '+(settings[key]==="true"?"checked":"")+'></div></div>';
+    }).join(""));
+    root.querySelectorAll("[data-switch]").forEach(function(input){
+      input.addEventListener("change",function(){
+        var values={};values[this.getAttribute("data-switch")]=this.checked?"true":"false";
+        call("settings_save",{values:values}).then(function(){toast("সুইচের অবস্থা সংরক্ষিত হয়েছে।");if(dashboardCache){dashboardCache.settings[Object.keys(values)[0]]=values[Object.keys(values)[0]];dashboardCache.pages.forEach(function(item){if(item.id===selectedPage)item.active=!dashboardCache.paused&&featureLabels.some(function(feature){return dashboardCache.settings[item.id+"_"+feature[0]]==="true";});});renderPagePills(dashboardCache.pages);}}).catch(function(error){input.checked=!input.checked;toast(error.message,true);});
+      });
+    });
+  }
+  function renderDashboardOverview_(data){
+    var exp=data.expense||{income:0,expense:0,balance:0,today_income:0,today_expense:0};
+    setHtml(byId("adm-dash-expense-cards"),
+      '<div class="adm-hc-card adm-hc-income"><div class="adm-metric-label"><i class="fa-solid fa-arrow-trend-up"></i> চলতি মাসের মোট আয়</div><div class="adm-metric-value">'+bn(exp.income)+' ৳</div><small>আজকের আয়: '+bn(exp.today_income)+' ৳</small></div>'+
+      '<div class="adm-hc-card adm-hc-expense"><div class="adm-metric-label"><i class="fa-solid fa-arrow-trend-down"></i> চলতি মাসের মোট ব্যয়</div><div class="adm-metric-value">'+bn(exp.expense)+' ৳</div><small>আজকের ব্যয়: '+bn(exp.today_expense)+' ৳</small></div>'+
+      '<div class="adm-hc-card adm-hc-balance"><div class="adm-metric-label"><i class="fa-solid fa-scale-balanced"></i> বর্তমান ব্যালেন্স</div><div class="adm-metric-value">'+bn(exp.balance)+' ৳</div><small>চাকরি + ব্যক্তিগত সমন্বিত</small></div>'
+    );
+    var settings=data.settings||{};
+    var quota=data.quota||{cloudflare:{},pages:{}};
+    var limits=data.quotaLimits||{cloudflare:{},pages:{}};
+    setHtml(byId("adm-dash-pages-grid"),(data.pages||[]).map(function(p){
+      var fbOn=settings[p.id+"_ENABLE_AI_POST"]==="true";
+      var igOn=settings[p.id+"_ENABLE_IG_POST"]==="true";
+      var cmOn=settings[p.id+"_ENABLE_COMMENT_REPLY"]==="true";
+      var inOn=settings[p.id+"_ENABLE_INBOX_REPLY"]==="true";
+      var gUsed=Number((quota.pages||{})[p.id]||0),gLim=Number((limits.pages||{})[p.id]||450);
+      var cUsed=Number((quota.cloudflare||{})[p.id]||0),cLim=Number((limits.cloudflare||{})[p.id]||30);
+      return '<div class="adm-dash-page-card" data-dash-jump="'+esc(p.id)+'" style="border-top:4px solid '+esc(p.color||"#037053")+'">'
+        +'<div class="adm-dash-page-head"><div class="adm-dash-page-name"><i class="fa-solid '+esc(p.icon||"fa-circle")+'" style="color:'+esc(p.color||"#037053")+'"></i> '+esc(p.name)+'</div>'
+        +'<div style="display:flex;align-items:center;gap:8px"><span class="adm-pill" style="background:'+(p.active?"#dcfce7":"#f1f5f9")+';color:'+(p.active?"#15803d":"#64756c")+'">'+(p.active?"সক্রিয়":"বন্ধ")+'</span>'
+        +'<input class="adm-toggle" type="checkbox" aria-label="'+esc(p.name)+' অটোমেশন" data-dash-page-toggle="'+esc(p.id)+'" '+(p.active?"checked":"")+'></div></div>'
+        +'<div class="adm-dash-badges">'
+        +'<span class="adm-mini-badge'+(fbOn?" adm-on":"")+'">FB Post</span>'
+        +'<span class="adm-mini-badge'+(igOn?" adm-on":"")+'">IG</span>'
+        +'<span class="adm-mini-badge'+(cmOn?" adm-on":"")+'">Comment</span>'
+        +'<span class="adm-mini-badge'+(inOn?" adm-on":"")+'">Inbox</span></div>'
+        +'<div class="adm-muted" style="font-size:12px">Gemini: <b>'+bn(gUsed)+'/'+bn(gLim)+'</b> · CF AI: <b>'+bn(cUsed)+'/'+bn(cLim)+'</b></div>'
+        +'</div>';
+    }).join(""));
+    root.querySelectorAll("[data-dash-page-toggle]").forEach(function(toggle){
+      toggle.addEventListener("click",function(e){e.stopPropagation();});
+      toggle.addEventListener("change",function(e){
+        e.stopPropagation();
+        var pid=this.getAttribute("data-dash-page-toggle");
+        var on=this.checked;
+        var values={};
+        values[pid+"_ENABLE_AI_POST"]=on?"true":"false";
+        values[pid+"_ENABLE_COMMENT_REPLY"]=on?"true":"false";
+        values[pid+"_ENABLE_INBOX_REPLY"]=on?"true":"false";
+        if(!on)values[pid+"_ENABLE_IG_POST"]="false";
+        var self=this;self.disabled=true;
+        call("settings_save",{values:values}).then(function(){
+          toast((pages.filter(function(x){return x.id===pid;})[0]||{name:pid}).name+(on?" অটোমেশন চালু হয়েছে।":" অটোমেশন বন্ধ হয়েছে।"));
+          loadDashboard();
+        }).catch(function(err){self.checked=!on;toast(err.message,true);}).finally(function(){self.disabled=false;});
+      });
+    });
+    root.querySelectorAll("[data-dash-jump]").forEach(function(card){
+      card.addEventListener("click",function(){setSelectedPage(this.getAttribute("data-dash-jump"));});
+    });
+  }
+  byId("adm-dash-open-expense").addEventListener("click",function(){setSelectedPage("EXPENSE");});
+  byId("adm-dash-refresh").addEventListener("click",loadDashboard);
+  byId("adm-dash-global-settings").addEventListener("click",function(){
+    openGlobalSettingsModal_();
+  });
+  function loadDashboard(){
+    call("dashboard").then(function(data){
+      dashboardCache=data;renderSwitches(data.settings);renderPagePills(data.pages);renderMasterPause(data.paused);
+      renderAlerts(data.alerts);renderGreeting(data.profile);renderDashboardOverview_(data);
+      byId("adm-tagline").textContent=dec(data.profile.tagline||"");
+      setProfileAvatar(data.profile.display_name,data.profile.avatar_url,byId("adm-avatar-circle"));
+      if(!byId("adm-profile-modal").classList.contains("adm-visible")){
+        byId("adm-profile-name").value=dec(data.profile.display_name||"");
+        byId("adm-profile-tagline").value=dec(data.profile.tagline||"");
+        byId("adm-profile-avatar-url").value=dec(data.profile.avatar_url||"");
+        byId("adm-profile-current-password").value="";
+        setProfileAvatar(data.profile.display_name,data.profile.avatar_url,byId("adm-avatar-preview"));
+      }
+      byId("adm-q-date").textContent=dec(new Date().toLocaleDateString("bn-BD",{timeZone:"Asia/Dhaka"}));
+      var quotaLimits=data.quotaLimits||{cloudflare:{},pages:{}};
+      var pageName=(data.pages.filter(function(page){return page.id===selectedPage;})[0]||{}).name||selectedPage;
+      var quotaUsed=(data.quota.pages||{})[selectedPage]||0,quotaLimit=(quotaLimits.pages||{})[selectedPage]||450;
+      var cfUsed=(data.quota.cloudflare||{})[selectedPage]||0,cfLimit=(quotaLimits.cloudflare||{})[selectedPage]||30;
+      byId("adm-q-p-label").textContent=dec(pageName+" Gemini");
+      byId("adm-q-cf").textContent=dec(bn(cfUsed));
+      [["cf",cfUsed,cfLimit,"Cloudflare AI ছবির কোটা"],["p",quotaUsed,quotaLimit,pageName+" Gemini কোটা"]].forEach(function(item){
+        var used=Math.max(0,Number(item[1])||0),limit=Math.max(1,Number(item[2])||1),percent=Math.min(100,used/limit*100),remaining=Math.max(0,limit-used);
+        byId("adm-q-"+item[0]).textContent=dec(bn(used)+" / "+bn(limit)+" ("+bn(Math.floor(percent))+"%)");
+        byId("adm-q-"+item[0]+"-rem").textContent=dec("অবশিষ্ট: "+bn(remaining));
+        var warning=byId("adm-q-"+item[0]+"-warning"),bar=byId("adm-q-"+item[0]+"-bar");
+        warning.className="adm-quota-warning";warning.textContent=dec("");bar.className="";
+        if(used>=limit){warning.classList.add("adm-quota-full");warning.textContent=dec("দৈনিক কোটা শেষ—আজ আর ব্যবহার করা যাবে না।");bar.classList.add("adm-quota-full");}
+        else if(percent>=80){warning.classList.add("adm-quota-warn");warning.textContent=dec("সতর্কতা: "+item[3]+" ৮০% বা তার বেশি ব্যবহৃত হয়েছে।");bar.classList.add("adm-quota-warn");}
+        bar.style.width=percent+"%";
+      });
+    }).catch(function(error){toast(error.message,true);});
+  }
+
+  root.querySelectorAll(".adm-nav-btn").forEach(function(button){
+    button.addEventListener("click",function(){
+      var target=this.getAttribute("data-tab");if(!target)return;
+      root.querySelectorAll(".adm-nav-btn[data-tab]").forEach(function(node){node.classList.toggle("adm-active",node.getAttribute("data-tab")===target);});
+      root.querySelectorAll(".adm-tab").forEach(function(tab){tab.className="adm-tab adm-hidden";});
+      byId("adm-tab-"+target).className="adm-tab";
+      byId("adm-more-drawer").classList.add("adm-hidden");
+      if(target==="switchboard")loadDashboard();
+      if(target==="posts")loadPosts();
+      if(target==="replies")loadReplyLogs();
+      if(target==="kb")loadKB();
+      if(target==="reports")loadReports();
+      if(target==="settings")loadSettings();
+    });
+  });
+
+  function loadPosts(){
+    call("posts_list",{limit:300}).then(function(data){var rows=data.rows.filter(function(row){var page=row[2]==="P"?"P1":row[2]==="F"?"P2":row[2];return page===selectedPage;});setHtml(byId("adm-post-table"),tableMarkup(data.headers,rows));})
+      .catch(function(error){toast(error.message,true);});
+  }
+  byId("adm-post-page").addEventListener("change",function(){setSelectedPage(this.value);});
+  function postPayload(scheduled,now){
+    var value=byId("adm-post-time").value;
+    var payload={page:byId("adm-post-page").value,caption:byId("adm-caption").value,
+      image_prompt:byId("adm-image-prompt").value,image_url:byId("adm-image-url").value,
+      instagram:byId("adm-post-instagram").checked,generate_image:false,
+      schedule_time:scheduled&&value?new Date(value+":00+06:00").toISOString():"",post_now:now,mode:"manual"};
+    var selectedMode=byId("adm-post-image-mode").value;
+    if(selectedMode!=="PAGE_DEFAULT")payload.image_mode=selectedMode;
+    return payload;
+  }
+  byId("adm-post-now").addEventListener("click",function(){
+    call("post_now",postPayload(false,true)).then(function(){toast("পোস্ট প্রকাশের অনুরোধ সম্পন্ন।");loadPosts();loadDashboard();}).catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-post-schedule").addEventListener("click",function(){
+    if(!byId("adm-post-time").value)return toast("শিডিউলের সময় নির্বাচন করুন।",true);
+    call("post_create",postPayload(true,false)).then(function(){toast("পোস্ট Queue-তে শিডিউল হয়েছে।");loadPosts();}).catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-post-refresh").addEventListener("click",loadPosts);
+  byId("adm-generate-image").addEventListener("click",function(){
+    var prompt=byId("adm-image-prompt").value||byId("adm-caption").value;
+    if(!prompt)return toast("ছবির প্রম্পট অথবা ক্যাপশন লিখুন।",true);
+    var button=this;button.disabled=true;
+    call("image_generate",{prompt:prompt,page:byId("adm-post-page").value}).then(function(data){
+      byId("adm-image-preview").src=data.image;byId("adm-image-preview").className="adm-preview";
+      byId("adm-image-url").value=data.image;toast("AI ছবি তৈরি হয়েছে। পোস্ট করার সময় ছবিটি Drive-এ আপলোড হবে।");
+    }).catch(function(error){toast(error.message,true);}).finally(function(){button.disabled=false;loadDashboard();});
+  });
+  byId("adm-ai-preview").addEventListener("click",function(){
+    call("post_preview",{page:byId("adm-post-page").value}).then(function(data){byId("adm-caption").value=dec(data.caption);toast("AI পোস্টের প্রিভিউ তৈরি হয়েছে।");loadDashboard();})
+      .catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-reply-check").addEventListener("click",function(){
+    var button=this;button.disabled=true;call("reply_check",{}).then(function(data){toast(data.message);loadReplyLogs();loadDashboard();})
+      .catch(function(error){toast(error.message,true);}).finally(function(){button.disabled=false;});
+  });
+  byId("adm-reply-page").addEventListener("change",function(){setSelectedPage(this.value);});
+  function loadReplyLogs(){call("reply_logs",{page:selectedPage,limit:100}).then(function(data){setHtml(byId("adm-reply-table"),tableMarkup(data.headers,data.rows));}).catch(function(error){toast(error.message,true);});}
+
+  /* ====== TALLY KHATA (EXPENSES) MODULE ====== */
+  function renderMonthPills_(){
+    var current=dhakaMonth();
+    if(!selectedExpMonth)selectedExpMonth=current;
+    var months=[];
+    for(var i=0;i<12;i++){months.push(shiftMonth(current,-i));}
+    setHtml(byId("adm-exp-month-pills"),months.map(function(m){
+      var active=(m===selectedExpMonth);
+      return '<button type="button" class="adm-month-pill'+(active?" adm-active":"")+'" data-exp-month="'+esc(m)+'" role="tab" aria-selected="'+active+'">'+esc(formatMonthBnShort_(m))+'</button>';
+    }).join(""));
+    root.querySelectorAll("[data-exp-month]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        selectedExpMonth=this.getAttribute("data-exp-month");
+        renderMonthPills_();
+        loadExpenses();
+      });
+    });
+  }
+  function renderExpenseData_(data){
+    var month=data.month||selectedExpMonth||dhakaMonth();
+    selectedExpMonth=month;
+    var income=Number(data.income||0),expense=Number(data.expense||0),balance=Number(data.balance||0);
+    var categoryTotals=data.categoryTotals||[],items=data.items||[];
+    lastExpenseReport={month:month,income:income,expense:expense,balance:balance,categoryTotals:categoryTotals,items:items};
+    byId("adm-exp-summary-title").textContent=dec(formatMonthBnShort_(month)+" — হিসাব সারসংক্ষেপ");
+    setHtml(byId("adm-expense-metrics"),
+      '<div class="adm-hc-card adm-hc-income"><div class="adm-metric-label"><i class="fa-solid fa-arrow-trend-up"></i> মোট আয়</div><div class="adm-metric-value">'+bn(income)+' ৳</div></div>'+
+      '<div class="adm-hc-card adm-hc-expense"><div class="adm-metric-label"><i class="fa-solid fa-arrow-trend-down"></i> মোট ব্যয়</div><div class="adm-metric-value">'+bn(expense)+' ৳</div></div>'+
+      '<div class="adm-hc-card adm-hc-balance"><div class="adm-metric-label"><i class="fa-solid fa-scale-balanced"></i> বর্তমান ব্যালেন্স</div><div class="adm-metric-value">'+bn(balance)+' ৳</div></div>'
+    );
+    var total=Math.max(1,income+expense);
+    byId("adm-income-bar").style.width=Math.max(0,income/total*100)+"%";
+    byId("adm-expense-bar").style.width=Math.max(0,expense/total*100)+"%";
+    byId("adm-income-expense-label").textContent=dec(formatMonthBnShort_(month)+" · আয় "+bn(income)+" ৳ · ব্যয় "+bn(expense)+" ৳ · ব্যালেন্স "+bn(balance)+" ৳");
+    if(categoryTotals.length){
+      setHtml(byId("adm-expense-breakdown"),'<div style="margin-top:10px"><b style="font-size:12px"><i class="fa-solid fa-chart-pie"></i> খাতভিত্তিক সারাংশ:</b><div class="adm-breakdown-grid">'+categoryTotals.map(function(b){
+        var isInc=(b.type==="INCOME");
+        return '<span class="adm-breakdown-chip '+(isInc?"adm-bd-income":"adm-bd-expense")+'"><span>'+(isInc?"আয়":"ব্যয়")+' · '+esc(b.item)+' ('+bn(b.count)+')</span><b>'+bn(b.total)+' ৳</b></span>';
+      }).join("")+'</div></div>');
+    }else{
+      setHtml(byId("adm-expense-breakdown"),'<div class="adm-muted" style="font-size:12px;margin-top:8px">এই মাসে এখনো কোনো খাতভিত্তিক লেনদেন নেই।</div>');
+    }
+
+    if(!items.length){
+      setHtml(byId("adm-exp-table"),'<p class="adm-muted">এই মাসে কোনো লেনদেন পাওয়া যায়নি।</p>');
+      setHtml(byId("adm-exp-cards"),'<p class="adm-muted">এই মাসে কোনো লেনদেন পাওয়া যায়নি।</p>');
+    }else{
+      var desktopHtml='<table class="adm-table"><thead><tr><th>তারিখ</th><th>ধরন</th><th>ক্যাটাগরি</th><th>বিবরণ</th><th>নোট</th><th>পরিমাণ</th><th>মুছুন</th></tr></thead><tbody>'+
+        items.map(function(it){
+          var isInc=(it.type==="INCOME");
+          var catLabel=(it.category==="job"?"চাকরি":"ব্যক্তিগত");
+          return '<tr><td>'+esc(it.date)+'</td><td><span class="adm-type-badge '+(isInc?"adm-type-inc":"adm-type-exp")+'">'+(isInc?"আয়":"ব্যয়")+'</span></td><td>'+esc(catLabel)+'</td><td><b>'+esc(it.item)+'</b></td><td>'+esc(it.note)+'</td><td><b>'+bn(it.amount)+' ৳</b></td><td><button type="button" class="adm-btn adm-btn-danger adm-btn-small" data-exp-delete="'+esc(it.id)+'"><i class="fa-solid fa-trash"></i></button></td></tr>';
+        }).join("")+'</tbody></table>';
+      setHtml(byId("adm-exp-table"),desktopHtml);
+
+      var mobileHtml=items.map(function(it){
+        var isInc=(it.type==="INCOME");
+        var catLabel=(it.category==="job"?"চাকরি":"ব্যক্তিগত");
+        return '<div class="adm-ledger-card"><div class="adm-ledger-top"><div><span class="adm-type-badge '+(isInc?"adm-type-inc":"adm-type-exp")+'">'+(isInc?"আয়":"ব্যয়")+'</span> <b>'+esc(it.item)+'</b>'+(it.note?'<div class="adm-muted" style="font-size:12px;margin-top:2px">'+esc(it.note)+'</div>':'')+'</div><b style="font-size:15px;color:'+(isInc?"#15803d":"#b91c1c")+'">'+bn(it.amount)+' ৳</b></div><div class="adm-ledger-meta"><span>'+esc(it.date)+' · '+esc(catLabel)+'</span><button type="button" class="adm-btn adm-btn-danger adm-btn-small" data-exp-delete="'+esc(it.id)+'"><i class="fa-solid fa-trash"></i> মুছুন</button></div></div>';
+      }).join("");
+      setHtml(byId("adm-exp-cards"),mobileHtml);
+
+      root.querySelectorAll("[data-exp-delete]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var id=this.getAttribute("data-exp-delete");
+          if(!confirm("এই লেনদেনটি স্থায়ীভাবে মুছে ফেলতে চান?"))return;
+          btn.disabled=true;
+          call("expense_delete",{id:id,month:selectedExpMonth}).then(function(res){
+            toast("লেনদেন মুছে ফেলা হয়েছে।");
+            renderExpenseData_(res);
+          }).catch(function(error){btn.disabled=false;toast(error.message,true);});
+        });
+      });
+    }
+    return lastExpenseReport;
+  }
+  function loadExpenses(){
+    var month=selectedExpMonth||dhakaMonth();
+    return call("expense_list",{limit:500,month:month}).then(function(data){
+      return renderExpenseData_(data);
+    }).catch(function(error){toast(error.message,true);});
+  }
+  byId("adm-exp-save").addEventListener("click",function(){
+    var btn=this;btn.disabled=true;
+    call("expense_add",{
+      type:byId("adm-exp-type").value,
+      category:byId("adm-exp-category").value,
+      date:byId("adm-exp-date").value,
+      amount:byId("adm-exp-amount").value,
+      item:byId("adm-exp-item").value,
+      note:byId("adm-exp-note").value
+    }).then(function(data){
+      var alertIssues=(data.budget_alerts||[]).filter(function(item){return item.status!=="পাঠানো হয়েছে";});
+      toast(alertIssues.length?"লেনদেন সংরক্ষিত, তবে বাজেট alert: "+alertIssues.map(function(item){return item.status;}).join(" / "):"লেনদেন সংরক্ষিত হয়েছে।");
+      selectedExpMonth=data.month||byId("adm-exp-date").value.slice(0,7)||dhakaMonth();
+      renderMonthPills_();
+      byId("adm-exp-amount").value="";byId("adm-exp-item").value="";byId("adm-exp-note").value="";
+      renderExpenseData_(data);
+    }).catch(function(error){toast(error.message,true);}).finally(function(){btn.disabled=false;});
+  });
+  root.querySelectorAll("[data-quick-tag]").forEach(function(button){
+    button.addEventListener("click",function(){
+      var presetType=this.getAttribute("data-preset-type");
+      if(presetType)byId("adm-exp-type").value=presetType;
+      byId("adm-exp-item").value=dec(this.getAttribute("data-quick-tag"));
+      byId("adm-exp-amount").focus();
+    });
+  });
+  byId("adm-exp-refresh").addEventListener("click",loadExpenses);
+  function openExpensePdfReport_(report){
+    if(!report)return;
+    var categoryTotals=report.categoryTotals||[],items=report.items||[];
+    var printDate;
+    try{printDate=new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"});}
+    catch(_){printDate=new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"});}
+    var bdRows=categoryTotals.length?categoryTotals.map(function(b){
+      return "<tr><td>"+esc(b.item)+"</td><td>"+(b.type==="INCOME"?"আয়":"ব্যয়")+"</td><td>"+bn(b.count)+"</td><td style=\"text-align:right;font-weight:700\">"+bn(b.total)+" ৳</td></tr>";
+    }).join(""):"<tr><td colspan=\"4\" style=\"text-align:center;color:#64756c\">কোনো খাতভিত্তিক তথ্য নেই</td></tr>";
+    var txRows=items.length?items.map(function(it,idx){
+      var tLabel=it.type==="INCOME"?"আয়":"ব্যয়";
+      var cLabel=it.category==="job"?"চাকরি":"ব্যক্তিগত";
+      return "<tr><td>"+bn(idx+1)+"</td><td>"+esc(it.date)+"</td><td>"+esc(tLabel)+"</td><td>"+esc(cLabel)+"</td><td>"+esc(it.item)+"</td><td>"+esc(it.note)+"</td><td style=\"text-align:right;font-weight:700\">"+bn(it.amount)+" ৳</td></tr>";
+    }).join(""):"<tr><td colspan=\"7\" style=\"text-align:center;color:#64756c\">এই মাসে কোনো লেনদেন পাওয়া যায়নি</td></tr>";
+    var win=window.open("","_blank","width=920,height=720");
+    if(!win){toast("পপ-আপ ব্লক করা হয়েছে। অনুগ্রহ করে ব্রাউজারে pop-up অনুমতি দিন।",true);return;}
+    var html='<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>'+esc("দৈনিক আয়-ব্যয় ও মাসিক হিসাব বিবরণী - "+report.month)+'</title>'
+      +'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+      +'<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">'
+      +'<style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:"Hind Siliguri","Noto Serif Bengali",sans-serif;color:#1e293b;margin:0;padding:18px;background:#fff;line-height:1.5}'
+      +'.rep-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #b45309;padding-bottom:10px;margin-bottom:14px}'
+      +'.rep-head h1{font-family:"Noto Serif Bengali",serif;font-size:21px;color:#92400e;margin:0 0 4px}'
+      +'.rep-meta{font-size:12px;color:#475569;text-align:right}'
+      +'.rep-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}'
+      +'.rep-card{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#f8fafc}'
+      +'.rep-card small{display:block;color:#64748b;font-size:12px}.rep-card strong{font-size:18px;color:#0f172a}'
+      +'.rep-card.inc strong{color:#15803d}.rep-card.exp strong{color:#b91c1c}.rep-card.bal strong{color:#0f766e}'
+      +'h2{font-family:"Noto Serif Bengali",serif;font-size:15px;color:#0f766e;margin:14px 0 8px}'
+      +'table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px}'
+      +'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}'
+      +'th{background:#f1f5f9;color:#0f172a;font-weight:700}'
+      +'.no-print{margin-bottom:12px;display:flex;gap:8px;justify-content:flex-end}'
+      +'.no-print button{padding:8px 14px;border:0;border-radius:6px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer}'
+      +'@media print{body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}}</style></head>'
+      +'<body><div class="no-print"><button onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button></div>'
+      +'<div class="rep-head"><div><h1>দৈনিক আয়-ব্যয় ও মাসিক হিসাব বিবরণী</h1><div>ব্যক্তিগত টালি খাতা · Md Anwarul Islam</div></div>'
+      +'<div class="rep-meta"><div><b>নির্বাচিত মাস:</b> '+esc(formatMonthBnShort_(report.month)+" ("+report.month+")")+'</div><div><b>প্রিন্টের তারিখ:</b> '+esc(printDate)+'</div></div></div>'
+      +'<div class="rep-cards"><div class="rep-card inc"><small>মোট আয়</small><strong>'+bn(report.income)+' ৳</strong></div>'
+      +'<div class="rep-card exp"><small>মোট ব্যয়</small><strong>'+bn(report.expense)+' ৳</strong></div>'
+      +'<div class="rep-card bal"><small>বর্তমান ব্যালেন্স</small><strong>'+bn(report.balance)+' ৳</strong></div></div>'
+      +'<h2>খাতভিত্তিক সারাংশ</h2><table><thead><tr><th>খাত / বিবরণ</th><th>ধরন</th><th>সংখ্যা</th><th style="text-align:right">মোট (টাকা)</th></tr></thead><tbody>'+bdRows+'</tbody></table>'
+      +'<h2>বিস্তারিত লেনদেন তালিকা</h2><table><thead><tr><th>#</th><th>তারিখ</th><th>ধরন</th><th>ক্যাটাগরি</th><th>বিবরণ</th><th>নোট</th><th style="text-align:right">পরিমাণ (টাকা)</th></tr></thead><tbody>'+txRows+'</tbody></table>'
+      +'<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},400);};<\/script></body></html>';
+    win.document.open();
+    win.document.write(dec(html));
+    win.document.close();
+  }
+  byId("adm-exp-pdf").addEventListener("click",function(){
+    var month=selectedExpMonth||dhakaMonth();
+    if(lastExpenseReport&&lastExpenseReport.month===month){openExpensePdfReport_(lastExpenseReport);return;}
+    loadExpenses().then(function(report){if(report)openExpensePdfReport_(report);});
+  });
+
+  /* ====== KB, REPORTS, SETTINGS & PROFILE ====== */
+  function loadKB(){
+    call("kb_list",{}).then(function(data){
+      setHtml(byId("adm-kb-table"),tableMarkup(data.headers,data.rows,function(row){return '<button class="adm-btn adm-btn-danger adm-btn-small" data-kb-delete="'+esc(row[0])+'"><i class="fa-solid fa-trash"></i> মুছুন</button>'; }));
+      ensureButtonIcons(byId("adm-kb-table"));
+      byId("adm-kb-text").value=dec(data.text||"");byId("adm-kb-urls").value=dec(data.urls||"");
+      root.querySelectorAll("[data-kb-delete]").forEach(function(button){button.addEventListener("click",function(){
+        call("kb_delete",{id:this.getAttribute("data-kb-delete")}).then(function(){toast("তথ্য মুছে ফেলা হয়েছে।");loadKB();}).catch(function(error){toast(error.message,true);});
+      });});
+    }).catch(function(error){toast(error.message,true);});
+  }
+  byId("adm-kb-add").addEventListener("click",function(){
+    call("kb_add",{category:byId("adm-kb-category").value,keywords:byId("adm-kb-keywords").value,official_info:byId("adm-kb-info").value})
+      .then(function(){byId("adm-kb-category").value="";byId("adm-kb-keywords").value="";byId("adm-kb-info").value="";toast("তথ্য যোগ হয়েছে।");loadKB();})
+      .catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-kb-fetch").addEventListener("click",function(){
+    call("kb_fetch",{urls:byId("adm-kb-urls").value}).then(function(data){byId("adm-kb-text").value=dec(data.knowledge_text);toast("URL থেকে তথ্য append হয়েছে।");})
+      .catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-kb-save-text").addEventListener("click",function(){
+    call("settings_save",{values:{P2_KNOWLEDGE_TEXT:byId("adm-kb-text").value,P2_KNOWLEDGE_URLS:byId("adm-kb-urls").value}})
+      .then(function(){toast("Knowledge Text সংরক্ষিত হয়েছে।");}).catch(function(error){toast(error.message,true);});
+  });
+  function loadReports(){call("reports_list",{limit:90}).then(function(data){setHtml(byId("adm-report-table"),tableMarkup(data.headers,data.rows));}).catch(function(error){toast(error.message,true);});}
+  byId("adm-report-email").addEventListener("click",function(){call("report_email",{}).then(function(data){toast(data.email==="sent"?"ইমেইল রিপোর্ট পাঠানো হয়েছে।":"ইমেইল পাঠানো যায়নি: "+data.email,data.email!=="sent");loadReports();}).catch(function(error){toast(error.message,true);});});
+  byId("adm-report-telegram").addEventListener("click",function(){call("report_telegram",{}).then(function(data){toast(data.telegram==="sent"?"Telegram রিপোর্ট পাঠানো হয়েছে।":"Telegram পাঠানো যায়নি: "+data.telegram,data.telegram!=="sent");loadReports();}).catch(function(error){toast(error.message,true);});});
+  byId("adm-report-refresh").addEventListener("click",loadReports);
+
+  function renderSettingInputHtml_(key,label,value){
+    var secret=secretPattern.test(key),markup="";
+    if(/(?:^ENABLE_[A-Z_]+|_ENABLE_[A-Z_]+|^MASTER_AUTOMATION_PAUSED$|_USE_PEAK_HOURS|_QUIET_HOURS_ON)$/.test(key)){
+      markup='<select class="adm-select" data-setting="'+key+'"><option value="true"'+(value==="true"?" selected":"")+'>true</option><option value="false"'+(value==="false"?" selected":"")+'>false</option></select>';
+    }else if(/_SCHEDULE_MODE$/.test(key)){
+      markup='<select class="adm-select" data-setting="'+key+'">'+["RANDOM","FIXED","BOTH"].map(function(option){return '<option value="'+option+'"'+(value===option?" selected":"")+'>'+option+'</option>';}).join("")+'</select>';
+    }else if(/_IMAGE_MODE$/.test(key)){
+      var normImg=(value==="TEXT_ONLY")?"TEXT_ONLY":"WITH_IMAGE";
+      markup='<select class="adm-select" data-setting="'+key+'"><option value="WITH_IMAGE"'+(normImg==="WITH_IMAGE"?" selected":"")+'>হ্যাঁ (ছবিসহ পোস্ট)</option><option value="TEXT_ONLY"'+(normImg==="TEXT_ONLY"?" selected":"")+'>না (শুধু লেখা)</option></select>';
+    }else if(/TEXT|INSTRUCTION|TOPICS|BRAND_TAGS|URLS|PROMPT|FIXED_TIMES/.test(key)){
+      markup='<textarea class="adm-textarea" data-setting="'+key+'">'+esc(value)+'</textarea>';
+    }else{
+      var inputType=secret?"password":/_LIMIT$|_HOURS$|^REPLY_DELAY_|^MONTHLY_/.test(key)?"number":"text";
+      markup='<input class="adm-input" data-setting="'+key+'" type="'+inputType+'" value="'+(secret?"":esc(value))+'"'+(secret?' placeholder="গোপন মান সেট করা আছে; বদলাতে নতুন মান লিখুন"':'')+'>';
+    }
+    return '<div class="adm-field"><label>'+esc(label)+'</label>'+markup+'</div>';
+  }
+  function loadSettings(){
+    var activePageObj=pages.filter(function(p){return p.id===selectedPage;})[0]||pages[0];
+    byId("adm-settings-page-title").innerHTML='<i class="fa-solid fa-gear"></i> '+esc(activePageObj.name)+' — সেটিংস';
+    call("settings_get",{}).then(function(data){
+      var settings=data.settings;
+      var html=pageEssentialSections.map(function(sec){
+        var inputs=sec.keys.map(function(suffix){
+          var key=selectedPage+"_"+suffix;
+          return renderSettingInputHtml_(key,pageFieldLabels[suffix]||suffix,settings[key]||"");
+        }).join("");
+        return '<div class="adm-settings-sec"><div class="adm-settings-sec-title"><i class="fa-solid '+sec.icon+'"></i> '+esc(sec.title)+'</div><div class="adm-form-grid">'+inputs+'</div></div>';
+      }).join("");
+      setHtml(byId("adm-settings-fields"),html);
+    }).catch(function(error){toast(error.message,true);});
+  }
+  function openGlobalSettingsModal_(){
+    byId("adm-global-modal").classList.add("adm-visible");
+    byId("adm-global-test-results").textContent="";
+    call("settings_get",{}).then(function(data){
+      var settings=data.settings;
+      var keys=globalKeys.concat(reportKeys);
+      var fields=keys.map(function(key){return settingsFields.filter(function(field){return field[0]===key;})[0];}).filter(Boolean);
+      setHtml(byId("adm-global-fields"),fields.map(function(field){
+        return renderSettingInputHtml_(field[0],field[1],settings[field[0]]||"").replace('data-setting="','data-global-setting="');
+      }).join(""));
+    }).catch(function(error){toast(error.message,true);});
+  }
+  byId("adm-global-close").addEventListener("click",function(){byId("adm-global-modal").classList.remove("adm-visible");});
+  byId("adm-global-modal").addEventListener("click",function(event){if(event.target===this)this.classList.remove("adm-visible");});
+  byId("adm-global-save").addEventListener("click",function(){
+    var values={};root.querySelectorAll("[data-global-setting]").forEach(function(input){
+      var key=input.getAttribute("data-global-setting");
+      if(secretPattern.test(key)&&!input.value)return;
+      values[key]=input.value;
+    });
+    call("settings_save",{values:values}).then(function(){toast("গ্লোবাল সেটিংস সংরক্ষিত হয়েছে।");byId("adm-global-modal").classList.remove("adm-visible");loadDashboard();}).catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-global-test-all").addEventListener("click",function(){
+    var button=this;button.disabled=true;byId("adm-global-test-results").textContent=dec("সংযোগ পরীক্ষা চলছে…");
+    call("test_connections",{}).then(function(data){renderTestResults(byId("adm-global-test-results"),data.tests);})
+      .catch(function(error){toast(error.message,true);}).finally(function(){button.disabled=false;loadDashboard();});
+  });
+  byId("adm-settings-save").addEventListener("click",function(){
+    var values={};root.querySelectorAll("[data-setting]").forEach(function(input){
+      var key=input.getAttribute("data-setting");
+      if(secretPattern.test(key)&&!input.value)return;
+      values[key]=input.value;
+    });
+    call("settings_save",{values:values}).then(function(){toast("সেটিংস সংরক্ষিত হয়েছে।");loadSettings();loadDashboard();}).catch(function(error){toast(error.message,true);});
+  });
+  byId("adm-profile-save").addEventListener("click",function(){
+    call("profile_save",{display_name:byId("adm-profile-name").value,tagline:byId("adm-profile-tagline").value,
+      avatar_url:byId("adm-profile-avatar-url").value,current_password:byId("adm-profile-current-password").value})
+      .then(function(data){byId("adm-profile-current-password").value="";toast("প্রোফাইল সংরক্ষিত হয়েছে।");byId("adm-profile-modal").classList.remove("adm-visible");renderGreeting(data.profile);setProfileAvatar(data.profile.display_name,data.profile.avatar_url,byId("adm-avatar-circle"));setProfileAvatar(data.profile.display_name,data.profile.avatar_url,byId("adm-avatar-preview"));loadDashboard();})
+      .catch(function(error){toast(error.message,true);});
+  });
+  function renderTestResults(target,tests){
+    setHtml(target,Object.keys(tests).map(function(name){
+      var test=tests[name];return '<div><b>'+esc(name)+':</b> <span class="adm-pill">'+(test.ok?"সফল":"ব্যর্থ")+'</span> '+esc(test.ok?test.detail:test.error)+'</div>';
+    }).join(""));
+  }
+  function runConnectionTest(scope,button,target){
+    button.disabled=true;target.textContent=dec("সংযোগ পরীক্ষা চলছে…");
+    call("test_connection",{scope:scope}).then(function(data){renderTestResults(target,data.tests);})
+      .catch(function(error){target.textContent=dec(error.message);toast(error.message,true);})
+      .finally(function(){button.disabled=false;loadDashboard();});
+  }
+  byId("adm-test-connections").addEventListener("click",function(){
+    runConnectionTest(selectedPage,this,byId("adm-test-results"));
+  });
+  byId("adm-install-triggers").addEventListener("click",function(){call("triggers_install",{}).then(function(data){toast(data.message);}).catch(function(error){toast(error.message,true);});});
+  byId("adm-credentials-save").addEventListener("click",function(){
+    if(!byId("adm-new-password").value)return toast("নতুন অ্যাক্সেস পিন লিখুন।",true);
+    call("credentials_change",{username:"",current_password:byId("adm-profile-current-password").value,new_password:byId("adm-new-password").value})
+      .then(function(){toast("অ্যাক্সেস পিন পরিবর্তিত হয়েছে; নতুন পিন দিয়ে খুলুন।");finishCredentialChange_("");})
+      .catch(function(error){toast(error.message,true);});
+  });
+
+  setInterval(function(){var clock=byId("adm-clock");if(clock)clock.textContent=dec(new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));if(dashboardCache&&!byId("adm-app").classList.contains("adm-hidden"))renderGreeting(dashboardCache.profile);},30000);
+  setInterval(function(){if(token&&!byId("adm-app").classList.contains("adm-hidden"))loadDashboard();},60000);
+})();
+</script>
+</body>
+</html>
