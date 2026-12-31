@@ -1,7 +1,7 @@
 {
-  "name": "Workspace Portal",
-  "short_name": "Portal",
-  "description": "System Workspace & Management Portal",
+  "name": "AutoHub — Automation Portal",
+  "short_name": "AutoHub",
+  "description": "AutoHub — All-in-One Automation & Management Hub",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
