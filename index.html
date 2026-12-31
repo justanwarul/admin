@@ -2,6 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>অ্যাডমিন কন্ট্রোল প্যানেল — Md Anwarul Islam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -720,24 +721,23 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     setHtml(button,paused?'<i class="fa-solid fa-play"></i> সব চালু করুন':'<i class="fa-solid fa-pause"></i> সব অটো বন্ধ');
   }
 
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgSlQjKa64UO2AcOtU49Zk-x0YqIPFxNVXrIN9pBR4l6NBSNBTojLnboKQZwhQwX_IWw/exec";
   function call(action,payload){
-    return new Promise(function(resolve,reject){
-      if(typeof google==="undefined"||!google.script||!google.script.run){
-        reject(new Error("Apps Script runtime পাওয়া যায়নি।"));
-        return;
-      }
-      google.script.run
-        .withSuccessHandler(function(data){
-          if(!data||!data.ok){
-            reject(new Error((data&&data.error)||"অনুরোধ ব্যর্থ হয়েছে।"));
-            return;
-          }
-          resolve(data);
-        })
-        .withFailureHandler(function(err){
-          reject(new Error((err&&err.message)||String(err||"সার্ভার ত্রুটি")));
-        })
-        .handleClientAction({action:action,token:token,payload:payload||{}});
+    if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.indexOf("http")!==0){
+      return Promise.reject(new Error("index.html-এর ভেতরে APPS_SCRIPT_URL বসানো হয়নি।"));
+    }
+    return fetch(APPS_SCRIPT_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:action,token:token,payload:payload||{}})
+    })
+    .then(function(res){return res.text();})
+    .then(function(text){
+      var data;
+      try{data=JSON.parse(text);}
+      catch(_){throw new Error("Apps Script থেকে সঠিক JSON পাওয়া যায়নি। Web App URL এবং 'Anyone' অ্যাক্সেস যাচাই করুন।");}
+      if(!data||!data.ok)throw new Error((data&&data.error)||"অনুরোধ ব্যর্থ হয়েছে।");
+      return data;
     });
   }
 
