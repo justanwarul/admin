@@ -90,6 +90,13 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
 #adm-root .adm-footer-brand{color:var(--adm-green);font-weight:700}
 #adm-root .adm-settings-sec{margin:0 0 16px;padding:14px;border:1px solid var(--adm-border);border-radius:10px;background:#fafdfb}
 #adm-root .adm-settings-sec-title{font-size:14px;font-weight:700;color:var(--adm-green);margin:0 0 10px;display:flex;align-items:center;gap:7px}
+#adm-root .adm-field-help{font-size:11.5px;color:var(--adm-muted);line-height:1.4;margin-top:2px}
+#adm-root .adm-help-link{display:inline-flex;align-items:center;gap:4px;color:var(--adm-green);font-weight:700;text-decoration:none;margin-right:6px}
+#adm-root .adm-help-link:hover{text-decoration:underline}
+#adm-root .adm-time-checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#adm-root .adm-time-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--adm-border);border-radius:20px;background:#fff;font-size:12px;font-weight:600;cursor:pointer}
+#adm-root .adm-time-chip input{accent-color:var(--adm-green);margin:0;cursor:pointer}
+#adm-root .adm-reach-tip{margin-top:12px;padding:10px 12px;border-radius:9px;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;font-size:12.5px;line-height:1.55}
 #adm-root .adm-preview{width:100%;max-width:500px;max-height:400px;object-fit:contain;border:1px solid var(--adm-border);border-radius:10px;background:#f7faf8}
 #adm-root .adm-accordion{border:1px solid var(--adm-border);border-radius:10px;background:#fff;margin:0 0 10px;overflow:hidden}
 #adm-root .adm-accordion-head{display:flex;align-items:center;gap:8px;padding:8px}
@@ -518,12 +525,21 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     GEMINI_API_KEY:"Gemini API Key",CF_ACCOUNT_ID:"Cloudflare Account ID",CF_API_TOKEN:"Cloudflare API Token",
     IMAGE_MODE:"পোস্টে ছবি তৈরি হবে কিনা?",WEBSITE_URL:"Website URL",BRAND_TAGS:"Brand Tags",
     TOPICS:"AI পোস্টের বিষয়",NICHE_PROMPT:"পেজের বিশেষায়িত নির্দেশনা",REPLY_INSTRUCTION:"Reply Instruction (কেমন উত্তর দেবে)",
-    SCHEDULE_MODE:"শিডিউল মোড",FIXED_TIMES:"Fixed সময় (HH:mm, কমা দিয়ে আলাদা)"
+    SCHEDULE_MODE:"শিডিউল মোড",USE_PEAK_HOURS:"শুধু পিক আওয়ারে (ব্যস্ত সময়ে) পোস্ট",
+    QUIET_HOURS_ON:"রাত ১২টা–সকাল ৭টা নীরব মোড",FIXED_TIMES:"নির্ধারিত সময় (HH:mm, কমা দিয়ে আলাদা)"
+  };
+  var pageFieldHelp={
+    FB_PAGE_ID:{url:"https://www.facebook.com/pages/?category=your_pages",linkText:"পেজ খুঁজুন",hint:"পেজের About → Page transparency বা URL থেকে Page ID কপি করুন।"},
+    FB_ACCESS_TOKEN:{url:"https://developers.facebook.com/tools/explorer/",linkText:"Graph API Explorer",hint:"Page সিলেক্ট করে pages_manage_posts ও pages_messaging পারমিশনসহ Page Token নিন।"},
+    IG_USER_ID:{url:"https://business.facebook.com/latest/settings/instagram_accounts",linkText:"Meta Business Suite",hint:"Instagram Business অ্যাকাউন্ট পেজে যুক্ত করে IG Business ID নিন।"},
+    GEMINI_API_KEY:{url:"https://aistudio.google.com/app/apikey",linkText:"Google AI Studio",hint:"Create API key চেপে বিনামূল্যে Gemini API Key তৈরি করুন।"},
+    CF_ACCOUNT_ID:{url:"https://dash.cloudflare.com/",linkText:"Cloudflare Dashboard",hint:"ড্যাশবোর্ডের ডান পাশে অথবা URL থেকে ৩২ অক্ষরের Account ID কপি করুন।"},
+    CF_API_TOKEN:{url:"https://dash.cloudflare.com/profile/api-tokens",linkText:"Cloudflare API Tokens",hint:"Create Token → Workers AI (Edit) টেমপ্লেট দিয়ে Token তৈরি করুন।"}
   };
   var pageEssentialSections=[
-    {title:"API ও কানেকশন",icon:"fa-plug",keys:["FB_PAGE_ID","FB_ACCESS_TOKEN","IG_USER_ID","GEMINI_API_KEY","CF_ACCOUNT_ID","CF_API_TOKEN"]},
+    {title:"API ও কানেকশন (সরাসরি লিংকসহ)",icon:"fa-plug",keys:["FB_PAGE_ID","FB_ACCESS_TOKEN","IG_USER_ID","GEMINI_API_KEY","CF_ACCOUNT_ID","CF_API_TOKEN"]},
     {title:"কনটেন্ট, ছবি ও নির্দেশনা",icon:"fa-pen-nib",keys:["IMAGE_MODE","WEBSITE_URL","BRAND_TAGS","TOPICS","NICHE_PROMPT","REPLY_INSTRUCTION"]},
-    {title:"পোস্টের সময়সূচি",icon:"fa-clock",keys:["SCHEDULE_MODE","FIXED_TIMES"]}
+    {title:"পোস্টের সময়সূচি ও রিচ অপ্টিমাইজেশন",icon:"fa-clock",keys:["SCHEDULE_MODE","USE_PEAK_HOURS","QUIET_HOURS_ON","FIXED_TIMES"]}
   ];
   pages.forEach(function(page){
     Object.keys(pageFieldLabels).forEach(function(suffix){settingsFields.push([page.id+"_"+suffix,pageFieldLabels[suffix]]);});
@@ -1268,20 +1284,35 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
 
   function renderSettingInputHtml_(key,label,value){
     var secret=secretPattern.test(key),markup="";
-    if(/(?:^ENABLE_[A-Z_]+|_ENABLE_[A-Z_]+|^MASTER_AUTOMATION_PAUSED$|_USE_PEAK_HOURS|_QUIET_HOURS_ON)$/.test(key)){
-      markup='<select class="adm-select" data-setting="'+key+'"><option value="true"'+(value==="true"?" selected":"")+'>true</option><option value="false"'+(value==="false"?" selected":"")+'>false</option></select>';
+    if(/(?:^ENABLE_[A-Z_]+|_ENABLE_[A-Z_]+|^MASTER_AUTOMATION_PAUSED$)/.test(key)){
+      markup='<select class="adm-select" data-setting="'+key+'"><option value="true"'+(value==="true"?" selected":"")+'>হ্যাঁ (true)</option><option value="false"'+(value==="false"?" selected":"")+'>না (false)</option></select>';
+    }else if(/_USE_PEAK_HOURS$/.test(key)){
+      markup='<select class="adm-select" data-setting="'+key+'"><option value="true"'+(value==="true"?" selected":"")+'>হ্যাঁ — শুধু পিক আওয়ারে (ব্যস্ত সময়ে)</option><option value="false"'+(value!=="true"?" selected":"")+'>না — যেকোনো সময়</option></select>';
+    }else if(/_QUIET_HOURS_ON$/.test(key)){
+      markup='<select class="adm-select" data-setting="'+key+'"><option value="true"'+(value!=="false"?" selected":"")+'>হ্যাঁ — রাত ১২টা–সকাল ৭টা পোস্ট বন্ধ</option><option value="false"'+(value==="false"?" selected":"")+'>না — ২৪ ঘণ্টা চালু</option></select>';
     }else if(/_SCHEDULE_MODE$/.test(key)){
-      markup='<select class="adm-select" data-setting="'+key+'">'+["RANDOM","FIXED","BOTH"].map(function(option){return '<option value="'+option+'"'+(value===option?" selected":"")+'>'+option+'</option>';}).join("")+'</select>';
+      var modeLabels={FIXED:"নির্দিষ্ট সময়ে (Fixed — সেরা রিচের জন্য প্রস্তাবিত)",RANDOM:"স্বয়ংক্রিয় বিরতিতে (Random — ৪ ঘণ্টা পরপর)",BOTH:"উভয় মোড (Fixed + Random)"};
+      markup='<select class="adm-select" data-setting="'+key+'">'+["FIXED","RANDOM","BOTH"].map(function(option){return '<option value="'+option+'"'+(value===option?" selected":"")+'>'+esc(modeLabels[option]||option)+'</option>';}).join("")+'</select>';
     }else if(/_IMAGE_MODE$/.test(key)){
       var normImg=(value==="TEXT_ONLY")?"TEXT_ONLY":"WITH_IMAGE";
       markup='<select class="adm-select" data-setting="'+key+'"><option value="WITH_IMAGE"'+(normImg==="WITH_IMAGE"?" selected":"")+'>হ্যাঁ (ছবিসহ পোস্ট)</option><option value="TEXT_ONLY"'+(normImg==="TEXT_ONLY"?" selected":"")+'>না (শুধু লেখা)</option></select>';
-    }else if(/TEXT|INSTRUCTION|TOPICS|BRAND_TAGS|URLS|PROMPT|FIXED_TIMES/.test(key)){
+    }else if(/_FIXED_TIMES$/.test(key)){
+      var currentSlots=String(value||"").split(/[,\n;]/).map(function(s){return s.trim();}).filter(Boolean);
+      var presets=[["08:30","সকাল ০৮:৩০"],["13:00","দুপুর ০১:০০"],["17:30","বিকেল ০৫:৩০"],["20:30","রাত ০৮:৩০ (সেরা রিচ)"],["22:00","রাত ১০:০০"]];
+      markup='<div class="adm-time-checks">'+presets.map(function(p){
+        var checked=currentSlots.indexOf(p[0])>=0;
+        return '<label class="adm-time-chip"><input type="checkbox" data-time-preset="'+p[0]+'"'+(checked?" checked":"")+'> '+esc(p[1])+'</label>';
+      }).join("")+'</div><input class="adm-input" style="margin-top:8px" data-setting="'+key+'" type="text" value="'+esc(value)+'" placeholder="যেমন: 08:30, 17:30, 20:30">';
+    }else if(/TEXT|INSTRUCTION|TOPICS|BRAND_TAGS|URLS|PROMPT/.test(key)){
       markup='<textarea class="adm-textarea" data-setting="'+key+'">'+esc(value)+'</textarea>';
     }else{
       var inputType=secret?"password":/_LIMIT$|_HOURS$|^REPLY_DELAY_|^MONTHLY_/.test(key)?"number":"text";
       markup='<input class="adm-input" data-setting="'+key+'" type="'+inputType+'" value="'+(secret?"":esc(value))+'"'+(secret?' placeholder="গোপন মান সেট করা আছে; বদলাতে নতুন মান লিখুন"':'')+'>';
     }
-    return '<div class="adm-field"><label>'+esc(label)+'</label>'+markup+'</div>';
+    var suffix=key.replace(/^P[1-5]_/,"");
+    var help=pageFieldHelp[suffix];
+    var helpHtml=help?'<div class="adm-field-help"><a class="adm-help-link" href="'+esc(help.url)+'" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> '+esc(help.linkText)+'</a>'+esc(help.hint)+'</div>':'';
+    return '<div class="adm-field"><label>'+esc(label)+'</label>'+markup+helpHtml+'</div>';
   }
   function loadSettings(){
     var activePageObj=pages.filter(function(p){return p.id===selectedPage;})[0]||pages[0];
@@ -1294,9 +1325,22 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
           var key=selectedPage+"_"+suffix;
           return renderSettingInputHtml_(key,pageFieldLabels[suffix]||suffix,settings[key]||"");
         }).join("");
-        return '<div class="adm-settings-sec"><div class="adm-settings-sec-title"><i class="fa-solid '+sec.icon+'"></i> '+esc(sec.title)+'</div><div class="adm-form-grid">'+inputs+'</div></div>';
+        var extra=(sec.keys.indexOf("FIXED_TIMES")>=0)?'<div class="adm-reach-tip"><b><i class="fa-solid fa-lightbulb"></i> ভালো পোস্ট রিচের নির্দেশনা:</b> বাংলাদেশে সর্বোচ্চ রিচের জন্য <b>সকাল ০৮:৩০</b>, <b>দুপুর ০১:০০</b>, <b>বিকেল ০৫:৩০</b> এবং <b>রাত ০৮:৩০–১০:০০</b> (প্রাইম টাইম) সবচেয়ে কার্যকর। দিনে ২টির বেশি অটো-পোস্ট না করা, <b>ছবিসহ পোস্ট (হ্যাঁ)</b> চালু রাখা এবং <b>রাত ১২টা–সকাল ৭টা নীরব মোড (হ্যাঁ)</b> রাখা ভালো।</div>':'';
+        return '<div class="adm-settings-sec"><div class="adm-settings-sec-title"><i class="fa-solid '+sec.icon+'"></i> '+esc(sec.title)+'</div><div class="adm-form-grid">'+inputs+'</div>'+extra+'</div>';
       }).join("");
       setHtml(byId("adm-settings-fields"),html);
+      var fixedInput=byId("adm-settings-fields").querySelector('[data-setting="'+selectedPage+'_FIXED_TIMES"]');
+      if(fixedInput){
+        byId("adm-settings-fields").querySelectorAll("[data-time-preset]").forEach(function(cb){
+          cb.addEventListener("change",function(){
+            var list=fixedInput.value.split(/[,\n;]/).map(function(s){return s.trim();}).filter(Boolean);
+            var t=this.getAttribute("data-time-preset");
+            if(this.checked){if(list.indexOf(t)<0)list.push(t);}
+            else{list=list.filter(function(x){return x!==t;});}
+            fixedInput.value=list.sort().join(", ");
+          });
+        });
+      }
     }).catch(function(error){toast(error.message,true);});
   }
   function openGlobalSettingsModal_(){
