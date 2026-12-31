@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>অ্যাডমিন কন্ট্রোল প্যানেল — Md Anwarul Islam</title>
+<meta name="theme-color" content="#037053">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Portal">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Workspace Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -218,17 +225,30 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
   <div class="adm-wrap">
     <div id="adm-login" class="adm-card adm-login">
       <div class="adm-brand">
-        <div class="adm-logo"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="adm-logo"><i class="fa-solid fa-lock"></i></div>
         <div>
-          <h1>অ্যাডমিন কন্ট্রোল প্যানেল</h1>
-          <p>ব্যক্তিগত কনটেন্ট ও হিসাব ব্যবস্থাপনা — Md Anwarul Islam</p>
+          <h1>সিস্টেম পোর্টাল</h1>
+          <p>অনুমোদিত অ্যাক্সেসের জন্য পিন প্রদান করুন</p>
         </div>
       </div>
-      <div class="adm-field">
-        <label for="adm-access-key">অ্যাক্সেস পিন (Access PIN)</label>
-        <input id="adm-access-key" class="adm-input" type="password" autocomplete="current-password" placeholder="অ্যাক্সেস পিন লিখুন">
+      <div id="adm-step1-box">
+        <div class="adm-field">
+          <label for="adm-access-key">ধাপ ১ — পাসওয়ার্ড</label>
+          <input id="adm-access-key" class="adm-input" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
+        </div>
+        <button id="adm-login-step1-btn" type="button" class="adm-btn" style="width:100%"><i class="fa-solid fa-arrow-right"></i> পরবর্তী ধাপ</button>
       </div>
-      <button id="adm-login-button" type="button" class="adm-btn" style="width:100%"><i class="fa-solid fa-right-to-bracket"></i> প্যানেল খুলুন</button>
+      <div id="adm-step2-box" class="adm-hidden">
+        <div class="adm-field">
+          <label for="adm-access-pin">ধাপ ২ — সিকিউরিটি পিন</label>
+          <input id="adm-access-pin" class="adm-input" type="password" inputmode="numeric" autocomplete="off" placeholder="সিকিউরিটি পিন লিখুন">
+        </div>
+        <div class="adm-actions">
+          <button id="adm-login-back-btn" type="button" class="adm-btn adm-btn-secondary" style="flex:1"><i class="fa-solid fa-arrow-left"></i> পেছনে</button>
+          <button id="adm-login-button" type="button" class="adm-btn" style="flex:2"><i class="fa-solid fa-right-to-bracket"></i> প্রবেশ করুন</button>
+        </div>
+      </div>
+      <button id="adm-pwa-install" type="button" class="adm-btn adm-btn-secondary adm-hidden" style="width:100%;margin-top:10px"><i class="fa-solid fa-mobile-screen-button"></i> মোবাইল অ্যাপ হিসেবে ইনস্টল করুন</button>
     </div>
 
     <div id="adm-app" class="adm-hidden">
@@ -476,10 +496,12 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
       <div class="adm-field"><label for="adm-profile-tagline">Tagline</label><input id="adm-profile-tagline" class="adm-input"></div>
       <div class="adm-field"><label for="adm-profile-avatar-url">Profile Picture URL</label><input id="adm-profile-avatar-url" type="url" class="adm-input"></div>
       <div class="adm-divider"></div>
-      <div class="adm-field"><label for="adm-profile-current-password">বর্তমান অ্যাক্সেস পিন (পিন বদলাতে আবশ্যক)</label><input id="adm-profile-current-password" type="password" class="adm-input" autocomplete="current-password"></div>
-      <div class="adm-field"><label for="adm-new-password">নতুন অ্যাক্সেস পিন (কমপক্ষে ৪ অক্ষর)</label><input id="adm-new-password" type="password" class="adm-input" autocomplete="new-password"></div>
+      <div class="adm-field"><label for="adm-profile-current-password">বর্তমান পাসওয়ার্ড (পাসওয়ার্ড/পিন বদলাতে আবশ্যক)</label><input id="adm-profile-current-password" type="password" class="adm-input" autocomplete="current-password"></div>
+      <div class="adm-field"><label for="adm-profile-current-pin">বর্তমান সিকিউরিটি পিন (ডিফল্ট: 0000)</label><input id="adm-profile-current-pin" type="password" inputmode="numeric" class="adm-input" autocomplete="off"></div>
+      <div class="adm-field"><label for="adm-new-password">নতুন পাসওয়ার্ড (ঐচ্ছিক, কমপক্ষে ৪ অক্ষর)</label><input id="adm-new-password" type="password" class="adm-input" autocomplete="new-password"></div>
+      <div class="adm-field"><label for="adm-new-pin">নতুন সিকিউরিটি পিন (ঐচ্ছিক, কমপক্ষে ৪ অক্ষর)</label><input id="adm-new-pin" type="password" inputmode="numeric" class="adm-input" autocomplete="off"></div>
       <button type="button" id="adm-profile-save" class="adm-btn"><i class="fa-solid fa-floppy-disk"></i> প্রোফাইল সংরক্ষণ</button>
-      <button type="button" id="adm-credentials-save" class="adm-btn adm-btn-secondary">পিন পরিবর্তন</button>
+      <button type="button" id="adm-credentials-save" class="adm-btn adm-btn-secondary">পাসওয়ার্ড / পিন পরিবর্তন</button>
     </div>
   </div>
   <div id="adm-global-modal" class="adm-overlay" role="dialog" aria-modal="true" aria-labelledby="adm-global-title">
@@ -788,6 +810,39 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     });
   }
 
+  var deferredInstallPrompt=null;
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();deferredInstallPrompt=e;
+    var instBtn=byId("adm-pwa-install");if(instBtn)instBtn.classList.remove("adm-hidden");
+  });
+  byId("adm-pwa-install").addEventListener("click",function(){
+    if(!deferredInstallPrompt)return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.finally(function(){deferredInstallPrompt=null;byId("adm-pwa-install").classList.add("adm-hidden");});
+  });
+
+  function clearSessionAndLock_(msg){
+    localStorage.removeItem("adm_session");localStorage.removeItem("adm_session_expires");
+    sessionStorage.removeItem("adm_session");sessionStorage.removeItem("adm_session_expires");
+    token="";
+    byId("adm-app").className="adm-hidden";
+    byId("adm-login").className="adm-card adm-login";
+    byId("adm-step2-box").classList.add("adm-hidden");
+    byId("adm-step1-box").classList.remove("adm-hidden");
+    byId("adm-access-key").value="";byId("adm-access-pin").value="";
+    if(msg)toast(msg,true);
+  }
+  function check24hExpiry_(){
+    if(!token)return false;
+    var exp=Number(localStorage.getItem("adm_session_expires")||sessionStorage.getItem("adm_session_expires")||0);
+    if(!exp||Date.now()>=exp){
+      clearSessionAndLock_("২৪ ঘণ্টা পূর্ণ হওয়ায় নিরাপত্তার স্বার্থে অটো লগআউট হয়েছে।");
+      return true;
+    }
+    return false;
+  }
+
   function showApp(){
     byId("adm-login").className="adm-card adm-login adm-hidden";byId("adm-app").className="";
     ensureButtonIcons(root);
@@ -804,27 +859,53 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     }
     loadDashboard();renderPagePills();
   }
-  token=sessionStorage.getItem("adm_session")||"";
-  if(token)showApp();
-  byId("adm-login-button").addEventListener("click",function(){
-    var keyVal=byId("adm-access-key").value;
-    if(!keyVal)return toast("অ্যাক্সেস পিন লিখুন।",true);
+  token=localStorage.getItem("adm_session")||sessionStorage.getItem("adm_session")||"";
+  if(token&&!check24hExpiry_())showApp();
+
+  byId("adm-login-step1-btn").addEventListener("click",function(){
+    var passVal=byId("adm-access-key").value;
+    if(!passVal)return toast("পাসওয়ার্ড লিখুন।",true);
     var button=this;button.disabled=true;byId("adm-login-overlay").classList.add("adm-visible");
-    call("login",{access_key:keyVal}).then(function(data){
-      token=data.token;sessionStorage.setItem("adm_session",token);byId("adm-access-key").value="";showApp();
+    call("login_step1",{password:passVal}).then(function(){
+      byId("adm-step1-box").classList.add("adm-hidden");
+      byId("adm-step2-box").classList.remove("adm-hidden");
+      byId("adm-access-pin").focus();
     }).catch(function(error){toast(error.message,true);}).finally(function(){button.disabled=false;byId("adm-login-overlay").classList.remove("adm-visible");});
   });
-  byId("adm-access-key").addEventListener("keydown",function(event){if(event.key==="Enter")byId("adm-login-button").click();});
+  byId("adm-login-back-btn").addEventListener("click",function(){
+    byId("adm-step2-box").classList.add("adm-hidden");
+    byId("adm-step1-box").classList.remove("adm-hidden");
+    byId("adm-access-pin").value="";
+    byId("adm-access-key").focus();
+  });
+  byId("adm-login-button").addEventListener("click",function(){
+    var passVal=byId("adm-access-key").value;
+    var pinVal=byId("adm-access-pin").value;
+    if(!pinVal)return toast("সিকিউরিটি পিন লিখুন।",true);
+    var button=this;button.disabled=true;byId("adm-login-overlay").classList.add("adm-visible");
+    call("login",{password:passVal,pin:pinVal}).then(function(data){
+      token=data.token;
+      var exp=String(data.expires_at||(Date.now()+24*60*60*1000));
+      localStorage.setItem("adm_session",token);localStorage.setItem("adm_session_expires",exp);
+      sessionStorage.setItem("adm_session",token);sessionStorage.setItem("adm_session_expires",exp);
+      byId("adm-access-key").value="";byId("adm-access-pin").value="";
+      byId("adm-step2-box").classList.add("adm-hidden");byId("adm-step1-box").classList.remove("adm-hidden");
+      showApp();
+    }).catch(function(error){toast(error.message,true);}).finally(function(){button.disabled=false;byId("adm-login-overlay").classList.remove("adm-visible");});
+  });
+  byId("adm-access-key").addEventListener("keydown",function(event){if(event.key==="Enter")byId("adm-login-step1-btn").click();});
+  byId("adm-access-pin").addEventListener("keydown",function(event){if(event.key==="Enter")byId("adm-login-button").click();});
   byId("adm-logout").addEventListener("click",function(){
     byId("adm-logout-overlay").classList.add("adm-visible");
-    call("logout",{}).catch(function(error){toast(error.message,true);}).finally(function(){setTimeout(function(){sessionStorage.removeItem("adm_session");token="";byId("adm-app").className="adm-hidden";byId("adm-login").className="adm-card adm-login";byId("adm-logout-overlay").classList.remove("adm-visible");},180);});
+    call("logout",{}).catch(function(error){toast(error.message,true);}).finally(function(){setTimeout(function(){clearSessionAndLock_("");byId("adm-logout-overlay").classList.remove("adm-visible");},180);});
   });
   function finishCredentialChange_(username){
     byId("adm-logout-overlay").classList.add("adm-visible");
     setTimeout(function(){
-      sessionStorage.removeItem("adm_session");token="";byId("adm-app").className="adm-hidden";
-      byId("adm-login").className="adm-card adm-login";byId("adm-access-key").value="";
-      byId("adm-profile-modal").classList.remove("adm-visible");byId("adm-new-password").value="";
+      clearSessionAndLock_("");
+      byId("adm-profile-modal").classList.remove("adm-visible");
+      byId("adm-new-password").value="";byId("adm-new-pin").value="";
+      byId("adm-profile-current-password").value="";byId("adm-profile-current-pin").value="";
       byId("adm-logout-overlay").classList.remove("adm-visible");
     },180);
   }
@@ -1466,14 +1547,20 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     }).catch(function(error){toast(error.message,true);});
   });
   byId("adm-credentials-save").addEventListener("click",function(){
-    if(!byId("adm-new-password").value)return toast("নতুন অ্যাক্সেস পিন লিখুন।",true);
-    withBusy("অ্যাক্সেস পিন পরিবর্তন হচ্ছে…","অনুগ্রহ করে অপেক্ষা করুন",function(){
-      return call("credentials_change",{username:"",current_password:byId("adm-profile-current-password").value,new_password:byId("adm-new-password").value})
-        .then(function(){toast("অ্যাক্সেস পিন পরিবর্তিত হয়েছে; নতুন পিন দিয়ে খুলুন।");finishCredentialChange_("");});
+    var newPass=byId("adm-new-password").value;
+    var newPin=byId("adm-new-pin").value;
+    if(!newPass&&!newPin)return toast("নতুন পাসওয়ার্ড অথবা নতুন পিন অন্তত একটি লিখুন।",true);
+    withBusy("নিরাপত্তা তথ্য পরিবর্তন হচ্ছে…","অনুগ্রহ করে অপেক্ষা করুন",function(){
+      return call("credentials_change",{username:"",current_password:byId("adm-profile-current-password").value,new_password:newPass,current_pin:byId("adm-profile-current-pin").value,new_pin:newPin})
+        .then(function(){toast("পাসওয়ার্ড/পিন পরিবর্তিত হয়েছে; নতুন তথ্য দিয়ে প্রবেশ করুন।");finishCredentialChange_("");});
     }).catch(function(error){toast(error.message,true);});
   });
 
-  setInterval(function(){var clock=byId("adm-clock");if(clock)clock.textContent=dec(new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));if(dashboardCache&&!byId("adm-app").classList.contains("adm-hidden"))renderGreeting(dashboardCache.profile);},30000);
+  setInterval(function(){
+    if(check24hExpiry_())return;
+    var clock=byId("adm-clock");if(clock)clock.textContent=dec(new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));
+    if(dashboardCache&&!byId("adm-app").classList.contains("adm-hidden"))renderGreeting(dashboardCache.profile);
+  },30000);
   setInterval(function(){if(token&&!byId("adm-app").classList.contains("adm-hidden"))loadDashboard();},60000);
 })();
 </script>
