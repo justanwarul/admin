@@ -116,6 +116,10 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
 #adm-root .adm-page-pill-expense.adm-active{background:linear-gradient(135deg,#b45309,#d97706);border-color:#b45309;color:#fff}
 #adm-root .adm-dash-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #adm-root .adm-dash-page-card{border:1px solid var(--adm-border);border-radius:12px;padding:14px;background:#fff;cursor:pointer;transition:transform .16s,box-shadow .16s;display:grid;gap:8px}
+#adm-root .adm-dash-page-card.adm-card-warn{border:2px solid #dc2626;background:#fef2f2}
+#adm-root .adm-dash-warn-box{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45}
+#adm-root .adm-dash-ok-pill{background:#dcfce7;color:#15803d;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:700;display:inline-block}
+#adm-root .adm-dash-fix-btn{margin-top:6px;border:1px solid #dc2626;background:#dc2626;color:#fff;border-radius:6px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 #adm-root .adm-dash-page-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00463214}
 #adm-root .adm-dash-page-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #adm-root .adm-dash-page-name{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
@@ -426,7 +430,7 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
             <div class="adm-field"><label for="adm-kb-keywords">কীওয়ার্ড</label><input id="adm-kb-keywords" class="adm-input"></div>
           </div>
           <div class="adm-field"><label for="adm-kb-info">অফিসিয়াল তথ্য</label><textarea id="adm-kb-info" class="adm-textarea"></textarea></div>
-          <button id="adm-kb-add" class="adm-btn">তথ্য যোগ করুন</button>
+          <div class="adm-actions"><button id="adm-kb-add" type="button" class="adm-btn"><i class="fa-solid fa-plus"></i> তথ্য যোগ করুন</button><button id="adm-kb-cancel" type="button" class="adm-btn adm-btn-secondary adm-hidden">বাতিল</button></div>
           <div class="adm-divider"></div>
           <div class="adm-field"><label for="adm-kb-urls">তথ্যের URL (প্রতি লাইনে একটি)</label><textarea id="adm-kb-urls" class="adm-textarea"></textarea></div>
           <button id="adm-kb-fetch" class="adm-btn adm-btn-secondary">URL থেকে তথ্য যোগ করুন</button>
@@ -506,7 +510,7 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     {id:"P4",name:"Al Hikmah Vista",color:"#6650a4",accent:"#f3f0fa",icon:"fa-mosque"},
     {id:"P5",name:"আজকের বাংলাদেশ",color:"#8a4c23",accent:"#fbf2ea",icon:"fa-landmark"}
   ];
-  var selectedPage="P1",selectedSwitch="DASHBOARD",dashboardCache=null,selectedExpMonth="",lastExpenseReport=null;
+  var selectedPage="P1",selectedSwitch="DASHBOARD",dashboardCache=null,selectedExpMonth="",lastExpenseReport=null,editingKbId="";
   var kbTabLabels={P1:"ব্যক্তিগত তথ্য",P2:"ফাউন্ডেশন তথ্য",P3:"টেক তথ্য",P4:"হিকমা তথ্য",P5:"বাংলাদেশ তথ্য"};
   var kbTitleLabels={P1:"JustAnwarul তথ্যভান্ডার",P2:"বাঁশহাটা ফাউন্ডেশন তথ্যভান্ডার",P3:"Anwarul Tech তথ্যভান্ডার",P4:"Al Hikmah Vista তথ্যভান্ডার",P5:"আজকের বাংলাদেশ তথ্যভান্ডার"};
   var featureLabels=[
@@ -745,6 +749,7 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     else renderQuotaOnly_(dashboardCache);
     if(!byId("adm-tab-posts").classList.contains("adm-hidden"))loadPosts();
     if(!byId("adm-tab-replies").classList.contains("adm-hidden"))loadReplyLogs();
+    if(!byId("adm-tab-kb").classList.contains("adm-hidden")){resetKbForm_();loadKB();}
     if(!byId("adm-tab-settings").classList.contains("adm-hidden"))loadSettings();
   }
   function renderAlerts(alerts){
@@ -885,18 +890,37 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
       var inOn=settings[p.id+"_ENABLE_INBOX_REPLY"]==="true";
       var gUsed=Number((quota.pages||{})[p.id]||0),gLim=Number((limits.pages||{})[p.id]||450);
       var cUsed=Number((quota.cloudflare||{})[p.id]||0),cLim=Number((limits.cloudflare||{})[p.id]||30);
-      return '<div class="adm-dash-page-card" data-dash-jump="'+esc(p.id)+'" style="border-top:4px solid '+esc(p.color||"#037053")+'">'
+      var missing=p.missing||[];
+      var hasIssue=missing.length>0;
+      var cardWarnClass=(p.active&&hasIssue)?' adm-card-warn':'';
+      var borderStyle=(p.active&&hasIssue)?'':'border-top:4px solid '+esc(p.color||"#037053");
+      var statusBox=hasIssue
+        ? '<div class="adm-dash-warn-box"><b><i class="fa-solid fa-triangle-exclamation"></i> '+(p.active?'অটোমেশন চালু আছে, কিন্তু সেটিংস বাকি:':'সেটিংস বাকি আছে:')+'</b><div>'+esc(missing.join(', '))+'</div><button type="button" class="adm-dash-fix-btn" data-dash-fix="'+esc(p.id)+'"><i class="fa-solid fa-wrench"></i> সেটিংস ঠিক করুন</button></div>'
+        : '<div><span class="adm-dash-ok-pill"><i class="fa-solid fa-circle-check"></i> সেটআপ সম্পূর্ণ</span></div>';
+      return '<div class="adm-dash-page-card'+cardWarnClass+'" data-dash-jump="'+esc(p.id)+'" style="'+borderStyle+'">'
         +'<div class="adm-dash-page-head"><div class="adm-dash-page-name"><i class="fa-solid '+esc(p.icon||"fa-circle")+'" style="color:'+esc(p.color||"#037053")+'"></i> '+esc(p.name)+'</div>'
-        +'<div style="display:flex;align-items:center;gap:8px"><span class="adm-pill" style="background:'+(p.active?"#dcfce7":"#f1f5f9")+';color:'+(p.active?"#15803d":"#64756c")+'">'+(p.active?"সক্রিয়":"বন্ধ")+'</span>'
+        +'<div style="display:flex;align-items:center;gap:8px"><span class="adm-pill" style="background:'+(p.active?(hasIssue?"#fee2e2":"#dcfce7"):"#f1f5f9")+';color:'+(p.active?(hasIssue?"#b91c1c":"#15803d"):"#64756c")+'">'+(p.active?(hasIssue?"সমস্যা":"সক্রিয়"):"বন্ধ")+'</span>'
         +'<input class="adm-toggle" type="checkbox" aria-label="'+esc(p.name)+' অটোমেশন" data-dash-page-toggle="'+esc(p.id)+'" '+(p.active?"checked":"")+'></div></div>'
         +'<div class="adm-dash-badges">'
         +'<span class="adm-mini-badge'+(fbOn?" adm-on":"")+'">FB Post</span>'
         +'<span class="adm-mini-badge'+(igOn?" adm-on":"")+'">IG</span>'
         +'<span class="adm-mini-badge'+(cmOn?" adm-on":"")+'">Comment</span>'
         +'<span class="adm-mini-badge'+(inOn?" adm-on":"")+'">Inbox</span></div>'
+        +statusBox
         +'<div class="adm-muted" style="font-size:12px">Gemini: <b>'+bn(gUsed)+'/'+bn(gLim)+'</b> · CF AI: <b>'+bn(cUsed)+'/'+bn(cLim)+'</b></div>'
         +'</div>';
     }).join(""));
+    root.querySelectorAll("[data-dash-fix]").forEach(function(btn){
+      btn.addEventListener("click",function(e){
+        e.stopPropagation();
+        var pid=this.getAttribute("data-dash-fix");
+        setSelectedPage(pid);
+        root.querySelectorAll(".adm-nav-btn[data-tab]").forEach(function(node){node.classList.toggle("adm-active",node.getAttribute("data-tab")==="settings");});
+        root.querySelectorAll(".adm-tab").forEach(function(tab){tab.className="adm-tab adm-hidden";});
+        byId("adm-tab-settings").className="adm-tab";
+        loadSettings();
+      });
+    });
     root.querySelectorAll("[data-dash-page-toggle]").forEach(function(toggle){
       toggle.addEventListener("click",function(e){e.stopPropagation();});
       toggle.addEventListener("change",function(e){
@@ -1235,35 +1259,61 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
   });
 
   /* ====== KB, REPORTS, SETTINGS & PROFILE ====== */
+  function resetKbForm_(){
+    editingKbId="";
+    byId("adm-kb-category").value="";byId("adm-kb-keywords").value="";byId("adm-kb-info").value="";
+    setHtml(byId("adm-kb-add"),'<i class="fa-solid fa-plus"></i> তথ্য যোগ করুন');
+    byId("adm-kb-cancel").classList.add("adm-hidden");
+  }
+  byId("adm-kb-cancel").addEventListener("click",resetKbForm_);
   function loadKB(){
     setHtml(byId("adm-kb-table"),loadingMarkup("তথ্যভান্ডার লোড হচ্ছে, একটু অপেক্ষা করুন…"));
-    call("kb_list",{}).then(function(data){
-      setHtml(byId("adm-kb-table"),tableMarkup(data.headers,data.rows,function(row){return '<button class="adm-btn adm-btn-danger adm-btn-small" data-kb-delete="'+esc(row[0])+'"><i class="fa-solid fa-trash"></i> মুছুন</button>'; }));
+    call("kb_list",{page:selectedPage}).then(function(data){
+      var kbRows=data.rows||[];
+      setHtml(byId("adm-kb-table"),tableMarkup(data.headers,kbRows,function(row){
+        return '<div class="adm-actions"><button type="button" class="adm-btn adm-btn-secondary adm-btn-small" data-kb-edit="'+esc(row[0])+'"><i class="fa-solid fa-pen"></i> সম্পাদনা</button><button type="button" class="adm-btn adm-btn-danger adm-btn-small" data-kb-delete="'+esc(row[0])+'"><i class="fa-solid fa-trash"></i> মুছুন</button></div>';
+      }));
       ensureButtonIcons(byId("adm-kb-table"));
       byId("adm-kb-text").value=dec(data.text||"");byId("adm-kb-urls").value=dec(data.urls||"");
+      root.querySelectorAll("[data-kb-edit]").forEach(function(button){button.addEventListener("click",function(){
+        var editId=this.getAttribute("data-kb-edit");
+        var found=kbRows.filter(function(r){return r[0]===editId;})[0];
+        if(!found)return;
+        editingKbId=editId;
+        byId("adm-kb-category").value=dec(found[1]||"");
+        byId("adm-kb-keywords").value=dec(found[2]||"");
+        byId("adm-kb-info").value=dec(found[3]||"");
+        setHtml(byId("adm-kb-add"),'<i class="fa-solid fa-floppy-disk"></i> তথ্য আপডেট করুন');
+        byId("adm-kb-cancel").classList.remove("adm-hidden");
+        byId("adm-kb-category").focus();
+      });});
       root.querySelectorAll("[data-kb-delete]").forEach(function(button){button.addEventListener("click",function(){
         var delId=this.getAttribute("data-kb-delete");
         withBusy("তথ্য মুছে ফেলা হচ্ছে…","অনুগ্রহ করে অপেক্ষা করুন",function(){
-          return call("kb_delete",{id:delId}).then(function(){toast("তথ্য মুছে ফেলা হয়েছে।");loadKB();});
+          return call("kb_delete",{id:delId}).then(function(){toast("তথ্য মুছে ফেলা হয়েছে।");if(editingKbId===delId)resetKbForm_();loadKB();});
         }).catch(function(error){toast(error.message,true);});
       });});
     }).catch(function(error){toast(error.message,true);});
   }
   byId("adm-kb-add").addEventListener("click",function(){
-    withBusy("তথ্য যোগ করা হচ্ছে…","Google Sheet-এ সংরক্ষণ হচ্ছে",function(){
-      return call("kb_add",{category:byId("adm-kb-category").value,keywords:byId("adm-kb-keywords").value,official_info:byId("adm-kb-info").value})
-        .then(function(){byId("adm-kb-category").value="";byId("adm-kb-keywords").value="";byId("adm-kb-info").value="";toast("তথ্য যোগ হয়েছে।");loadKB();});
+    var isEdit=Boolean(editingKbId);
+    withBusy(isEdit?"তথ্য আপডেট করা হচ্ছে…":"তথ্য যোগ করা হচ্ছে…","Google Sheet-এ সংরক্ষণ হচ্ছে",function(){
+      var action=isEdit?"kb_update":"kb_add";
+      var payload={id:editingKbId,page:selectedPage,category:byId("adm-kb-category").value,keywords:byId("adm-kb-keywords").value,official_info:byId("adm-kb-info").value};
+      return call(action,payload).then(function(){resetKbForm_();toast(isEdit?"তথ্য আপডেট হয়েছে।":"তথ্য যোগ হয়েছে।");loadKB();});
     }).catch(function(error){toast(error.message,true);});
   });
   byId("adm-kb-fetch").addEventListener("click",function(){
     withBusy("URL থেকে তথ্য সংগ্রহ করা হচ্ছে…","অনুগ্রহ করে অপেক্ষা করুন",function(){
-      return call("kb_fetch",{urls:byId("adm-kb-urls").value}).then(function(data){byId("adm-kb-text").value=dec(data.knowledge_text);toast("URL থেকে তথ্য সংযুক্ত হয়েছে।");});
+      return call("kb_fetch",{page:selectedPage,urls:byId("adm-kb-urls").value}).then(function(data){byId("adm-kb-text").value=dec(data.knowledge_text);toast("URL থেকে তথ্য সংযুক্ত হয়েছে।");});
     }).catch(function(error){toast(error.message,true);});
   });
   byId("adm-kb-save-text").addEventListener("click",function(){
+    var values={};
+    values[selectedPage+"_KNOWLEDGE_TEXT"]=byId("adm-kb-text").value;
+    values[selectedPage+"_KNOWLEDGE_URLS"]=byId("adm-kb-urls").value;
     withBusy("তথ্যভান্ডার সংরক্ষণ করা হচ্ছে…","অনুগ্রহ করে অপেক্ষা করুন",function(){
-      return call("settings_save",{values:{P2_KNOWLEDGE_TEXT:byId("adm-kb-text").value,P2_KNOWLEDGE_URLS:byId("adm-kb-urls").value}})
-        .then(function(){toast("তথ্যভান্ডারের লেখা সংরক্ষিত হয়েছে।");});
+      return call("settings_save",{values:values}).then(function(){toast("তথ্যভান্ডারের লেখা সংরক্ষিত হয়েছে।");});
     }).catch(function(error){toast(error.message,true);});
   });
   function loadReports(){
