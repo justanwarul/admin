@@ -104,6 +104,8 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
 #adm-root .adm-time-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--adm-border);border-radius:20px;background:#fff;font-size:12px;font-weight:600;cursor:pointer}
 #adm-root .adm-time-chip input{accent-color:var(--adm-green);margin:0;cursor:pointer}
 #adm-root .adm-reach-tip{margin-top:12px;padding:10px 12px;border-radius:9px;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;font-size:12.5px;line-height:1.55}
+#adm-root .adm-secret-wrap{display:flex;align-items:center;gap:6px}
+#adm-root .adm-secret-wrap .adm-input{flex:1;min-width:0}
 #adm-root .adm-preview{width:100%;max-width:500px;max-height:400px;object-fit:contain;border:1px solid var(--adm-border);border-radius:10px;background:#f7faf8}
 #adm-root .adm-accordion{border:1px solid var(--adm-border);border-radius:10px;background:#fff;margin:0 0 10px;overflow:hidden}
 #adm-root .adm-accordion-head{display:flex;align-items:center;gap:8px;padding:8px}
@@ -795,12 +797,16 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.indexOf("http")!==0){
       return Promise.reject(new Error("index.html-এর ভেতরে APPS_SCRIPT_URL বসানো হয়নি।"));
     }
+    var controller=typeof AbortController!=="undefined"?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},45000):null;
     return fetch(APPS_SCRIPT_URL,{
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:action,token:token,payload:payload||{}})
+      body:JSON.stringify({action:action,token:token,payload:payload||{}}),
+      signal:controller?controller.signal:undefined
     })
-    .then(function(res){return res.text();})
+    .then(function(res){if(timer)clearTimeout(timer);return res.text();})
+    .catch(function(err){if(timer)clearTimeout(timer);if(err&&err.name==="AbortError")throw new Error("সার্ভার থেকে উত্তর আসতে বেশি সময় লাগছে (Timeout)। আবার চেষ্টা করুন।");throw err;})
     .then(function(text){
       var data;
       try{data=JSON.parse(text);}
@@ -1438,7 +1444,11 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
       markup='<textarea class="adm-textarea" data-setting="'+key+'">'+esc(value)+'</textarea>';
     }else{
       var inputType=secret?"password":/_LIMIT$|_HOURS$|^REPLY_DELAY_|^MONTHLY_/.test(key)?"number":"text";
-      markup='<input class="adm-input" data-setting="'+key+'" type="'+inputType+'" value="'+(secret?"":esc(value))+'"'+(secret?' placeholder="গোপন মান সেট করা আছে; বদলাতে নতুন মান লিখুন"':'')+'>';
+      if(secret){
+        markup='<div class="adm-secret-wrap"><input class="adm-input" data-setting="'+key+'" type="password" value="'+esc(value)+'" placeholder="এখানে মান লিখুন"><button type="button" class="adm-btn adm-btn-secondary adm-btn-small" data-toggle-secret aria-label="দেখুন বা লুকান"><i class="fa-regular fa-eye"></i></button></div>';
+      }else{
+        markup='<input class="adm-input" data-setting="'+key+'" type="'+inputType+'" value="'+esc(value)+'">';
+      }
     }
     var suffix=key.replace(/^P[1-5]_/,"");
     var help=pageFieldHelp[suffix];
@@ -1460,6 +1470,14 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
         return '<div class="adm-settings-sec"><div class="adm-settings-sec-title"><i class="fa-solid '+sec.icon+'"></i> '+esc(sec.title)+'</div><div class="adm-form-grid">'+inputs+'</div>'+extra+'</div>';
       }).join("");
       setHtml(byId("adm-settings-fields"),html);
+      byId("adm-settings-fields").querySelectorAll("[data-toggle-secret]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var inp=this.closest(".adm-secret-wrap").querySelector("input");
+          var show=(inp.type==="password");
+          inp.type=show?"text":"password";
+          setHtml(this,show?'<i class="fa-regular fa-eye-slash"></i>':'<i class="fa-regular fa-eye"></i>');
+        });
+      });
       var fixedInput=byId("adm-settings-fields").querySelector('[data-setting="'+selectedPage+'_FIXED_TIMES"]');
       if(fixedInput){
         byId("adm-settings-fields").querySelectorAll("[data-time-preset]").forEach(function(cb){
@@ -1485,6 +1503,14 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
       setHtml(byId("adm-global-fields"),fields.map(function(field){
         return renderSettingInputHtml_(field[0],field[1],settings[field[0]]||"").replace('data-setting="','data-global-setting="');
       }).join(""));
+      byId("adm-global-fields").querySelectorAll("[data-toggle-secret]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var inp=this.closest(".adm-secret-wrap").querySelector("input");
+          var show=(inp.type==="password");
+          inp.type=show?"text":"password";
+          setHtml(this,show?'<i class="fa-regular fa-eye-slash"></i>':'<i class="fa-regular fa-eye"></i>');
+        });
+      });
     }).catch(function(error){toast(error.message,true);});
   }
   byId("adm-global-close").addEventListener("click",function(){byId("adm-global-modal").classList.remove("adm-visible");});
