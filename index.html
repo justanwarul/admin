@@ -798,9 +798,10 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
       return Promise.reject(new Error("index.html-এর ভেতরে APPS_SCRIPT_URL বসানো হয়নি।"));
     }
     var controller=typeof AbortController!=="undefined"?new AbortController():null;
-    var timer=controller?setTimeout(function(){controller.abort();},45000):null;
+    var timer=controller?setTimeout(function(){controller.abort();},120000):null;
     return fetch(APPS_SCRIPT_URL,{
       method:"POST",
+      redirect:"follow",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({action:action,token:token,payload:payload||{}}),
       signal:controller?controller.signal:undefined
@@ -1084,7 +1085,7 @@ body{margin:0;background:var(--adm-mint);color:var(--adm-text);font:14px/1.5 "Hi
     withBusy("AI পোস্ট তৈরি ও প্রকাশ হচ্ছে…","Gemini ও Facebook-এর সাথে সংযোগ হচ্ছে",function(){
       return call("auto_post_now",{page:selectedPage}).then(function(data){
         var res=data.result||{};
-        var msg="সফল! পোস্ট প্রকাশিত হয়েছে (FB Post ID: "+(res.fb_post_id||data.id||"OK")+")";
+        var msg="সফল! পোস্ট প্রকাশিত হয়েছে (FB Post ID: "+(res.facebook_id||res.fb_post_id||data.id||"OK")+")";
         toast(msg);
         setHtml(out,'<span class="adm-pill" style="background:#dcfce7;color:#15803d">সফল</span> '+esc(msg)+'<div style="margin-top:6px;padding:8px;border:1px solid var(--adm-border);border-radius:8px;background:#fff">'+esc(data.caption||"")+'</div>');
         return loadDashboard();
